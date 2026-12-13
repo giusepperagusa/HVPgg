@@ -6,7 +6,7 @@
  * (Hardware to Value Project "green generation")
  */
 
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { Header } from './components/Header';
 import { TabsNav, WizardTab } from './components/TabsNav';
 import { BottomNavDock } from './components/BottomNavDock';
@@ -41,6 +41,18 @@ export default function App() {
     candidate: EIBProfile;
     resolve: (resolution: ProfileConflictResolution) => void;
   } | null>(null);
+
+  const mainRef = useRef<HTMLElement>(null);
+
+  // Reset scroll position to the top of the step form when navigating stages
+  useEffect(() => {
+    if (mainRef.current) {
+      mainRef.current.scrollTo({ top: 0 });
+    }
+    if (window.scrollY > 0) {
+      window.scrollTo({ top: 0 });
+    }
+  }, [currentTab]);
 
   // Profiles management hook
   const {
@@ -95,7 +107,7 @@ export default function App() {
 
   return (
     <PWAProvider>
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans transition-colors selection:bg-emerald-500 selection:text-white">
+      <div className="min-h-dvh lg:h-dvh lg:overflow-hidden bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500 selection:text-white">
         {/* PWA Floating Update & Offline Alerts */}
         <PWAUpdateNotification />
 
@@ -118,42 +130,48 @@ export default function App() {
         completedTabs={completedTabs}
       />
 
-      {/* Main Form Body */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {currentTab === 'deployment' && (
-          <TabDeploymentScale
-            config={config}
-            onChange={setConfig}
-            onOpenAdvancedStack={() => setIsAdvancedStackOpen(true)}
-          />
-        )}
+      {/* Main Form Body (sole vertical scroll region on desktop >= 1024px) */}
+      <main
+        ref={mainRef}
+        tabIndex={-1}
+        className="flex-1 lg:min-h-0 lg:overflow-y-auto lg:overscroll-y-none lg:[scrollbar-gutter:stable] outline-none"
+      >
+        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {currentTab === 'deployment' && (
+            <TabDeploymentScale
+              config={config}
+              onChange={setConfig}
+              onOpenAdvancedStack={() => setIsAdvancedStackOpen(true)}
+            />
+          )}
 
-        {currentTab === 'identity' && (
-          <TabApplianceIdentity
-            config={config}
-            onChange={setConfig}
-          />
-        )}
+          {currentTab === 'identity' && (
+            <TabApplianceIdentity
+              config={config}
+              onChange={setConfig}
+            />
+          )}
 
-        {currentTab === 'security' && (
-          <TabSecurityAutomation
-            config={config}
-            onChange={setConfig}
-            onOpenAdvancedStack={() => setIsAdvancedStackOpen(true)}
-          />
-        )}
+          {currentTab === 'security' && (
+            <TabSecurityAutomation
+              config={config}
+              onChange={setConfig}
+              onOpenAdvancedStack={() => setIsAdvancedStackOpen(true)}
+            />
+          )}
 
-        {currentTab === 'roadmap' && (
-          <TabValueStackRoadmap
-            config={config}
-          />
-        )}
+          {currentTab === 'roadmap' && (
+            <TabValueStackRoadmap
+              config={config}
+            />
+          )}
 
-        {currentTab === 'export' && (
-          <TabExport
-            config={config}
-          />
-        )}
+          {currentTab === 'export' && (
+            <TabExport
+              config={config}
+            />
+          )}
+        </div>
       </main>
 
       {/* Integrated Sticky Stage Navigation & Unified Footer */}

@@ -55,7 +55,7 @@ export const PWAUpdateNotification: React.FC = () => {
         <div
           role="alert"
           aria-live="assertive"
-          className="fixed bottom-5 right-5 left-5 sm:left-auto sm:max-w-md z-50 animate-bounce-subtle"
+          className="fixed bottom-16 right-5 left-5 sm:left-auto sm:max-w-md z-50 animate-bounce-subtle"
         >
           <div className="p-4 rounded-2xl bg-slate-900/95 border-2 border-emerald-500/80 shadow-2xl backdrop-blur-xl text-white flex flex-col gap-3">
             <div className="flex items-start justify-between gap-3">
@@ -115,7 +115,7 @@ export const PWAUpdateNotification: React.FC = () => {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 left-5 z-50 max-w-sm animate-fadeIn"
+          className="fixed bottom-16 left-5 z-50 max-w-sm animate-fadeIn"
         >
           <div className="p-3.5 rounded-xl bg-slate-900/95 border border-emerald-500/40 shadow-xl backdrop-blur-md text-white flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
@@ -145,7 +145,7 @@ export const PWAUpdateNotification: React.FC = () => {
         <aside
           role="status"
           aria-label="Offline Mode Status"
-          className="bg-amber-500/10 border-b border-amber-500/30 px-4 py-2 text-center text-xs text-amber-300 flex items-center justify-center gap-2"
+          className="shrink-0 bg-amber-500/10 border-b border-amber-500/30 px-4 py-2 text-center text-xs text-amber-300 flex items-center justify-center gap-2"
         >
           <WifiOff className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
           <span>

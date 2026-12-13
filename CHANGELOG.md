@@ -5,6 +5,12 @@ All notable changes to HVPgg Wizard and the HVPgg (Hardware to Value Project "gr
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.9] - 2026-12-13
+### Fixed
+- **Eliminated Chrome & Firefox Scroll-Boundary Trembling**: Locked the desktop viewport shell (`lg:h-dvh lg:overflow-hidden`) so vertical scrolling occurs strictly inside `<main>` (`lg:overflow-y-auto lg:overscroll-y-none lg:[scrollbar-gutter:stable]`). Moving `Header`, `TabsNav` (the 5-stage strip), and `BottomNavDock` outside the scrollport (`lg:static`) and removing `transition-all` / desktop `backdrop-filter` compositing prevents sticky-layer jitter during extreme top/bottom overscroll.
+- **Stabilized Bottom Dock Attribution (`BottomNavDock.tsx`)**: Switched desktop bottom navigation to a balanced 3-column grid (`lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]`) with opaque slate background and `whitespace-nowrap` on `"HVPgg • AGPL-3.0 • Independent Open Source Appliance"`, eliminating both Firefox APZ/WebRender glyph jitter and inter-tab horizontal shifting.
+- **Step Scroll Reset & Thin Scrollbars**: Automatically resets `<main>` scroll to top on stage switches and applies consistent `scrollbar-width: thin` styling in Firefox alongside WebKit scrollbar rules.
+
 ## [1.4.8] - 2026-12-13
 ### Documented
 - **Hosting, Distribution & Development Provenance**: Documented across `README.md`, `AGENTS.md`, `docs/HISTORY.md`, `docs/DEVELOPMENT.md`, `docs/PROVISIONING.md`, and `docs/SECURITY.md` that HVPgg Wizard was developed using Google AI Studio, compiles to a purely static bundle hostable on any web site, and has an updated live version generally made available shortly after each release at `https://hvpgg-wizard.ai.studio/`.

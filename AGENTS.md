@@ -79,8 +79,8 @@ All project background, layer specifications, component baselines, workflows, an
 
 ### Directive 12: Viewport Ergonomics & Clean UI Hierarchy
 - **User-Centric Foreground**: Keep practical user facts (hardware count, resource footprint, IP/MACs) prominent; relegate low-level engine tags and Edge preset overrides to subtitles or the on-demand `AdvancedStackModal`.
-- **Responsive Sticky Header**: Pin `Header` and `TabsNav` on desktop (`lg: >= 1024px`) via `lg:sticky`; allow natural document scrolling on viewports `< 1024px` to protect mobile form space and virtual keyboards.
-- **Single Authoritative Bottom Dock**: Stage controls (`Back` / `Next` / `Download ZIP`) and AGPL-3.0 attribution belong exclusively in `BottomNavDock.tsx`—never duplicate navigation buttons inside form bodies or add separate scroll-only ghost footers.
+- **Isolated Desktop Scroll Shell**: On desktop (`lg: >= 1024px`), lock the outer shell (`lg:h-dvh lg:overflow-hidden`) and scroll strictly inside `<main>` (`lg:min-h-0 lg:overflow-y-auto lg:overscroll-y-none lg:[scrollbar-gutter:stable]`), keeping `Header`, `TabsNav`, and `BottomNavDock` static (`lg:static`) outside the scroll container to prevent Chrome/Firefox sticky-compositor and `backdrop-filter` tremble. Preserve natural document scrolling on viewports `< 1024px` to protect mobile form space and virtual keyboards.
+- **Single Authoritative Bottom Dock**: Stage controls (`Back` / `Next` / `Download ZIP`) and AGPL-3.0 attribution belong exclusively in `BottomNavDock.tsx`—never duplicate navigation buttons inside form bodies or add separate scroll-only ghost footers. Use a balanced desktop grid (`lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]`) so the centered attribution text never shifts horizontally across steps.
 - **Bounce-Free Viewport**: Preserve W3C `overscroll-behavior-y: none; overscroll-behavior-x: none;` on `html, body` in `src/index.css`.
 
 ---

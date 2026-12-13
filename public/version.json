@@ -1,9 +1,9 @@
 {
-  "version": "1.4.8",
+  "version": "1.4.9",
   "name": "HVPgg Wizard (Hardware to Value Project \"green generation\")",
   "shortName": "HVPgg Wizard",
-  "buildTime": "2026-12-13T19:00:00Z",
-  "releaseNotes": "Documented static web hosting compatibility on any site, development provenance, and live hosted release availability at https://hvpgg-wizard.ai.studio/ across project documentation."
+  "buildTime": "2026-12-13T19:15:00Z",
+  "releaseNotes": "Eliminated Chrome/Firefox sticky overscroll trembling on the 5-stage top bar and bottom attribution dock by isolating scrolling strictly inside <main> on desktop and stabilizing footer layout."
 }
 
 

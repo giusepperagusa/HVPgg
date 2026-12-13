@@ -41,11 +41,11 @@ export const BottomNavDock: React.FC<BottomNavDockProps> = ({
   return (
     <footer
       aria-label="Appliance Builder Step Navigation & License"
-      className="sticky bottom-0 z-30 w-full bg-slate-900/95 backdrop-blur-md border-t border-slate-800 shadow-2xl py-2 px-4 sm:px-6 lg:px-8 transition-all"
+      className="sticky bottom-0 lg:static z-30 shrink-0 w-full bg-slate-900 border-t border-slate-800 shadow-2xl py-2 px-4 sm:px-6 lg:px-8"
     >
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <div className="max-w-7xl mx-auto flex items-center justify-between lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-3">
         {/* Left: Previous Step (or empty placeholder to preserve flex balance) */}
-        <div className="flex items-center min-w-[90px] sm:min-w-[150px]">
+        <div className="flex items-center min-w-[90px] sm:min-w-[150px] lg:justify-self-start">
           {prevTab ? (
             <button
               type="button"
@@ -74,7 +74,7 @@ export const BottomNavDock: React.FC<BottomNavDockProps> = ({
           </div>
 
           {/* Unified Project attribution & license (merged from legacy lower footer) */}
-          <div className="text-[11px] text-slate-500 truncate hidden md:inline-flex items-center gap-1.5 border-l border-slate-800 pl-3">
+          <div className="text-[11px] text-slate-500 whitespace-nowrap hidden md:inline-flex items-center gap-1.5 border-l border-slate-800 pl-3">
             <span>HVPgg</span>
             <span>•</span>
             {onOpenAbout ? (
@@ -95,7 +95,7 @@ export const BottomNavDock: React.FC<BottomNavDockProps> = ({
         </div>
 
         {/* Right: Next Step or Download Action */}
-        <div className="flex items-center justify-end min-w-[90px] sm:min-w-[150px]">
+        <div className="flex items-center justify-end min-w-[90px] sm:min-w-[150px] lg:justify-self-end">
           {nextTab ? (
             <button
               type="button"

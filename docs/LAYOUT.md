@@ -33,8 +33,8 @@ This document provides the complete file structure and module mapping for the **
 │   │   └── eibDefaults.ts         # Single source of truth for URLs, hashes, presets & layers
 │   ├── components/
 │   │   ├── Header.tsx             # Responsive top bar, profiles button, update/online status, themes & modal triggers
-│   │   ├── TabsNav.tsx            # 5-stage wizard step navigator with responsive lg:sticky positioning
-│   │   ├── BottomNavDock.tsx      # Unified sticky bottom dock (Back/Next, stage counter, AGPL-3.0 attribution)
+│   │   ├── TabsNav.tsx            # 5-stage wizard step navigator (static on desktop shell, scrollable horizontally on <1024px)
+│   │   ├── BottomNavDock.tsx      # Unified bottom dock (Back/Next, balanced centered stage counter & AGPL-3.0 attribution)
 │   │   ├── TabDeploymentScale.tsx # Step 01: Hardware scale (1 vs 3 nodes), resource footprint, support tier & arch
 │   │   ├── TabApplianceIdentity.tsx # Step 02: Hostnames, network static IPs/MACs, DNS, credentials & target disk
 │   │   ├── TabSecurityAutomation.tsx # Step 03: Corporate proxy, Kiwi OS refresh pipeline & technical summary
@@ -67,8 +67,8 @@ This document provides the complete file structure and module mapping for the **
 │   │   ├── profileSerializer.ts   # Commented YAML & encrypted profile serialization + normalizeEIBConfig()
 │   │   ├── profileSerializer.test.ts # Unit tests for profile encryption, collision diffing & schema normalization
 │   │   └── zipExporter.ts         # In-memory JSZip workspace tree builder & browser file download trigger
-│   ├── App.tsx                    # Top-level view orchestrator, state & modal wiring
-│   ├── index.css                  # Tailwind CSS v4 directives, W3C overscroll containment & contrast rules
+│   ├── App.tsx                    # Top-level view orchestrator, isolated desktop scroll shell, state & modal wiring
+│   ├── index.css                  # Tailwind CSS v4 directives, W3C overscroll containment, scrollbar & contrast rules
 │   └── main.tsx                   # React 19 mount entry point
 ├── AGENTS.md                      # Master engineering constitution & directives for AI/human developers
 ├── CLAUDE.md                      # Symbolic link -> AGENTS.md

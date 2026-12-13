@@ -624,6 +624,10 @@ export function generateChangelogMarkdown(): string {
 
 All notable changes to HVPgg Wizard and the HVPgg (Hardware to Value Project "green generation") infrastructure platform are documented here.
 
+## [1.4.9] - 2026-12-13
+### Fixed
+- **Zero-Jitter Top & Bottom Navigation**: Isolated desktop vertical scrolling strictly inside \`<main>\` (\`lg:h-dvh lg:overflow-hidden\` shell) and stabilized \`Header\`, \`TabsNav\`, and \`BottomNavDock\` layout so neither the 5-stage strip nor the bottom license attribution trembles or shifts during top/bottom overscroll in Chrome or Firefox.
+
 ## [1.4.8] - 2026-12-13
 ### Documented
 - **Hosting & Release Availability**: Documented across \`README.md\`, \`AGENTS.md\`, and \`docs/\` that the application compiles to purely static web assets hostable on any web site, with updated releases generally published at \`https://hvpgg-wizard.ai.studio/\`.
