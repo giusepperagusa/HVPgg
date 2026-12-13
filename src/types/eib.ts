@@ -9,7 +9,7 @@
 export type EnvironmentMode = 'free' | 'commercial';
 export type HardwareArch = 'x86_64' | 'aarch64';
 export type KubernetesEngine = 'rke2' | 'k3s';
-export type EdgeGeneration = '3.6' | '3.5';
+export type EdgeGeneration = '3.6.3' | '3.6.2';
 export type TargetDisk = '/dev/nvme0n1' | '/dev/sda' | '/dev/vda' | 'custom';
 
 export interface ProxyConfig {

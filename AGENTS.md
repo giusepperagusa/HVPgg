@@ -3,7 +3,7 @@
 > **Target Audience**: Human Maintainers and AI Coding Assistants (`AGENTS.md` / `CLAUDE.md`)  
 > **Applicable Version**: `1.4.6+`  
 > **Project License**: `AGPL-3.0-only`  
-> **Compliance**: W3C PWA, WCAG Keyboard & ARIA Accessibility, POSIX/Bash Hardening, SUSE Edge 3.6/3.5 EIB & Kiwi Specifications
+> **Compliance**: W3C PWA, WCAG Keyboard & ARIA Accessibility, POSIX/Bash Hardening, SUSE Edge 3.6.3/3.6.2 EIB & Kiwi Specifications
 
 This file is the **master operational constitution** for maintaining and extending **HVPgg** (*Hardware to Value Project "green generation"*) and **HVPgg Wizard** (the static, client-side provisioning app developed using **Google AI Studio**). Every human contributor and AI assistant MUST follow the hard directives and checklist below.
 

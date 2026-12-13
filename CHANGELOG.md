@@ -5,6 +5,11 @@ All notable changes to HVPgg Wizard and the HVPgg (Hardware to Value Project "gr
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.10] - 2026-12-13
+### Changed
+- **SUSE Edge 3.6.3 (Current Default) & 3.6.2 (Previous Stable) Baselines**: Updated `EDGE_VERSION_PRESETS`, `INITIAL_CONFIG_STATE`, `AdvancedStackModal`, and `docs/COMPONENTS.md` to track the official SUSE Edge 3.6.3 stack (`RKE2`/`K3s` `v1.35.9`, `EIB v1.3.4`, `SL Micro 6.2`, `Longhorn 1.11.3`, `MetalLB 0.15.3`, `Ingress-NGINX 4.15.1`, `Cilium v1.20.2`, `CoreDNS 1.14.6`, `pause:3.10`) and shifted the Previous Stable preset to SUSE Edge 3.6.2 (`RKE2`/`K3s` `v1.35.8`, `Longhorn 1.11.2`, `Cilium v1.19.6`).
+- **Stream-Aware Registry Paths & Legacy Profile Migration**: Derived the `3.6` container registry stream cleanly for `registry.suse.com/edge/3.6/...` in `CONTAINER_IMAGES` and updated `normalizeEIBConfig()` so imported legacy `3.5`/`3.6` profiles map cleanly to `3.6.2`/`3.6.3`.
+
 ## [1.4.9] - 2026-12-13
 ### Fixed
 - **Eliminated Chrome & Firefox Scroll-Boundary Trembling**: Locked the desktop viewport shell (`lg:h-dvh lg:overflow-hidden`) so vertical scrolling occurs strictly inside `<main>` (`lg:overflow-y-auto lg:overscroll-y-none lg:[scrollbar-gutter:stable]`). Moving `Header`, `TabsNav` (the 5-stage strip), and `BottomNavDock` outside the scrollport (`lg:static`) and removing `transition-all` / desktop `backdrop-filter` compositing prevents sticky-layer jitter during extreme top/bottom overscroll.

@@ -624,6 +624,10 @@ export function generateChangelogMarkdown(): string {
 
 All notable changes to HVPgg Wizard and the HVPgg (Hardware to Value Project "green generation") infrastructure platform are documented here.
 
+## [1.4.10] - 2026-12-13
+### Changed
+- **SUSE Edge 3.6.3 & 3.6.2 Reference Baselines**: Updated Current Default preset to SUSE Edge 3.6.3 (\`RKE2\`/\`K3s\` \`v1.35.9\`, \`EIB v1.3.4\`, \`SL Micro 6.2\`, \`Longhorn 1.11.3\`, \`MetalLB 0.15.3\`, \`Ingress-NGINX 4.15.1\`, \`Cilium v1.20.2\`) and Previous Stable preset to SUSE Edge 3.6.2 (\`v1.35.8\`, \`Longhorn 1.11.2\`, \`Cilium v1.19.6\`).
+
 ## [1.4.9] - 2026-12-13
 ### Fixed
 - **Zero-Jitter Top & Bottom Navigation**: Isolated desktop vertical scrolling strictly inside \`<main>\` (\`lg:h-dvh lg:overflow-hidden\` shell) and stabilized \`Header\`, \`TabsNav\`, and \`BottomNavDock\` layout so neither the 5-stage strip nor the bottom license attribution trembles or shifts during top/bottom overscroll in Chrome or Firefox.

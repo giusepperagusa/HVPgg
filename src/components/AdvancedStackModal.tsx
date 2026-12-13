@@ -171,7 +171,7 @@ export const AdvancedStackModal: React.FC<AdvancedStackModalProps> = ({
               Upstream SUSE Edge Reference Baseline
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {(['3.6', '3.5'] as EdgeGeneration[]).map((gen) => {
+              {(['3.6.3', '3.6.2'] as EdgeGeneration[]).map((gen) => {
                 const p = EDGE_VERSION_PRESETS[gen];
                 const isSelected = currentGen === gen;
 

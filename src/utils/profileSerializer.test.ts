@@ -197,3 +197,21 @@ test('compareProfiles identifies exact differences between profiles', () => {
   assert.ok(diffTier);
   assert.strictEqual(diffTier.isDifferent, true);
 });
+
+test('INITIAL_CONFIG_STATE tracks SUSE Edge 3.6.3 and normalizeEIBConfig maps legacy generations', () => {
+  assert.strictEqual(INITIAL_CONFIG_STATE.versions.edgeGeneration, '3.6.3');
+  assert.strictEqual(INITIAL_CONFIG_STATE.versions.eibVersion, '1.3.4');
+  assert.strictEqual(INITIAL_CONFIG_STATE.versions.k8sVersion, 'v1.35.9+rke2r1');
+
+  const legacy35 = normalizeEIBConfig({
+    versions: { edgeGeneration: '3.5', k8sEngine: 'rke2' },
+  });
+  assert.strictEqual(legacy35.versions.edgeGeneration, '3.6.2');
+  assert.strictEqual(legacy35.versions.k8sVersion, 'v1.35.8+rke2r1');
+
+  const legacy36 = normalizeEIBConfig({
+    versions: { edgeGeneration: '3.6', k8sEngine: 'k3s' },
+  });
+  assert.strictEqual(legacy36.versions.edgeGeneration, '3.6.3');
+  assert.strictEqual(legacy36.versions.k8sVersion, 'v1.35.9+k3s1');
+});

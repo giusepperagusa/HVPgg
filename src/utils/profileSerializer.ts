@@ -36,7 +36,9 @@ export function normalizeEIBConfig(raw: unknown): EIBConfigState {
 
   // Versions
   const rVersions = (r.versions && typeof r.versions === 'object') ? (r.versions as Record<string, unknown>) : {};
-  const edgeGen = (rVersions.edgeGeneration === '3.5' ? '3.5' : '3.6') as EdgeGeneration;
+  const rawGen = typeof rVersions.edgeGeneration === 'string' ? rVersions.edgeGeneration : '';
+  const edgeGen: EdgeGeneration =
+    rawGen === '3.6.2' || rawGen === '3.5' ? '3.6.2' : '3.6.3';
   const preset = EDGE_VERSION_PRESETS[edgeGen];
 
   const versions = {

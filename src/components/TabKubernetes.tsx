@@ -23,6 +23,7 @@ import {
   KubernetesEngine,
   HelmChartItem,
   ContainerImageItem,
+  EDGE_VERSION_PRESETS,
 } from '../types/eib';
 
 interface TabKubernetesProps {
@@ -79,7 +80,8 @@ export const TabKubernetes: React.FC<TabKubernetesProps> = ({
 
   const handleEngineChange = (engine: KubernetesEngine) => {
     const isRke2 = engine === 'rke2';
-    const defaultVer = isRke2 ? 'v1.31.2+rke2r1' : 'v1.31.2+k3s1';
+    const currentPreset = EDGE_VERSION_PRESETS['3.6.3'];
+    const defaultVer = isRke2 ? currentPreset.defaultRke2Version : currentPreset.defaultK3sVersion;
     onChange((prev) => ({
       ...prev,
       versions: {

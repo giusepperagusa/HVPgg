@@ -33,7 +33,7 @@ import {
  * ============================================================================== */
 
 export const APP_METADATA = {
-  version: '1.4.9',
+  version: '1.4.10',
   name: 'HVPgg Wizard',
   fullName: 'HVPgg Wizard • Hardware to Value Project "green generation"',
   projectSuite: 'HVPgg (Hardware to Value Project "green generation")',
@@ -202,18 +202,21 @@ export const WORKSPACE_PATHS = {
  * 3. Container Images & Upstream Tooling
  * ============================================================================== */
 
+const getEdgeStream = (generation: EdgeGeneration): string =>
+  generation.split('.').slice(0, 2).join('.');
+
 export const CONTAINER_IMAGES = {
   // Edge Image Builder (EIB) container wrapper
   eib: {
     free: 'registry.opensuse.org/isv/suse/edge/eib/containerfile/suse/edge-image-builder:latest',
     commercial: (generation: EdgeGeneration) =>
-      `registry.suse.com/edge/${generation}/edge-image-builder:latest`,
+      `registry.suse.com/edge/${getEdgeStream(generation)}/edge-image-builder:latest`,
   },
   // SUSE Kiwi appliance compilation runner
   kiwi: {
     free: 'registry.opensuse.org/virtualization/appliances/images/kiwi:latest',
     commercial: (generation: EdgeGeneration) =>
-      `registry.suse.com/edge/${generation}/kiwi-builder:latest`,
+      `registry.suse.com/edge/${getEdgeStream(generation)}/kiwi-builder:latest`,
   },
   // Multiarch QEMU user-static registration container for ARM64 cross-emulation
   qemuUserStatic: 'multiarch/qemu-user-static',
@@ -324,12 +327,12 @@ export const DEFAULT_SYSTEMD_UNITS = [
  * ============================================================================== */
 
 export const EDGE_VERSION_PRESETS: Record<EdgeGeneration, EdgeVersionPreset> = {
-  '3.6': {
-    generation: '3.6',
-    label: 'SUSE Edge 3.6 (Current Release)',
-    releaseDate: 'Q3 2026',
+  '3.6.3': {
+    generation: '3.6.3',
+    label: 'SUSE Edge 3.6.3 (Current Default)',
+    releaseDate: 'Q4 2026',
     status: 'current',
-    eibVersion: '3.6.0',
+    eibVersion: '1.3.4',
     freeOsName: 'openSUSE Leap (Immutable Mode)',
     freeOsVersion: '16.1',
     freeIsoUrlX86: 'https://download.opensuse.org/distribution/leap/16.1/iso/openSUSE-Leap-16.1-x86_64-Current.iso',
@@ -337,13 +340,13 @@ export const EDGE_VERSION_PRESETS: Record<EdgeGeneration, EdgeVersionPreset> = {
     freeIsoUrlArm: 'https://download.opensuse.org/ports/aarch64/distribution/leap/16.1/iso/openSUSE-Leap-16.1-aarch64-Current.iso',
     freeIsoSha256Arm: '7b2c918e9821d3f8205b38f8373da9b5e523f04495c0cbe25ef1df11b2b8e391',
     commercialOsName: 'SUSE Linux Enterprise Micro',
-    commercialOsVersion: '6.0',
-    commercialIsoUrlX86: 'https://updates.suse.com/SUSE/Products/SLE-Micro/6.0/x86_64/product/iso/SLE-Micro-6.0-DVD-x86_64-GM-Media1.iso',
+    commercialOsVersion: '6.2',
+    commercialIsoUrlX86: 'https://updates.suse.com/SUSE/Products/SLE-Micro/6.2/x86_64/product/iso/SL-Micro-6.2-DVD-x86_64-GM-Media1.iso',
     commercialIsoSha256X86: 'd3b07384d113edec49eaa6238ad5ff00fc53a56ffc58a620e0d5a4bbff2c3886',
-    commercialIsoUrlArm: 'https://updates.suse.com/SUSE/Products/SLE-Micro/6.0/aarch64/product/iso/SLE-Micro-6.0-DVD-aarch64-GM-Media1.iso',
+    commercialIsoUrlArm: 'https://updates.suse.com/SUSE/Products/SLE-Micro/6.2/aarch64/product/iso/SL-Micro-6.2-DVD-aarch64-GM-Media1.iso',
     commercialIsoSha256Arm: '78923a9efb63200155b41297e68fa7075c2e5b882312b9d0426b3848b61c1e55',
-    defaultRke2Version: 'v1.31.2+rke2r1',
-    defaultK3sVersion: 'v1.31.2+k3s1',
+    defaultRke2Version: 'v1.35.9+rke2r1',
+    defaultK3sVersion: 'v1.35.9+k3s1',
     testedCni: ['cilium', 'calico', 'canal', 'flannel'],
     recommendedCharts: [
       {
@@ -351,7 +354,7 @@ export const EDGE_VERSION_PRESETS: Record<EdgeGeneration, EdgeVersionPreset> = {
         name: 'metallb',
         repository: 'https://metallb.github.io/metallb',
         chart: 'metallb',
-        version: '0.14.8',
+        version: '0.15.3',
         targetNamespace: 'metallb-system',
         createNamespace: true,
       },
@@ -360,7 +363,7 @@ export const EDGE_VERSION_PRESETS: Record<EdgeGeneration, EdgeVersionPreset> = {
         name: 'longhorn',
         repository: 'https://charts.longhorn.io',
         chart: 'longhorn',
-        version: '1.7.2',
+        version: '1.11.3',
         targetNamespace: 'longhorn-system',
         createNamespace: true,
       },
@@ -369,24 +372,24 @@ export const EDGE_VERSION_PRESETS: Record<EdgeGeneration, EdgeVersionPreset> = {
         name: 'ingress-nginx',
         repository: 'https://kubernetes.github.io/ingress-nginx',
         chart: 'ingress-nginx',
-        version: '4.11.3',
+        version: '4.15.1',
         targetNamespace: 'ingress-nginx',
         createNamespace: true,
       },
     ],
     recommendedImages: [
-      { id: 'img-1', image: 'rancher/pause', tag: '3.6', category: 'core' },
-      { id: 'img-2', image: 'rancher/mirrored-coredns-coredns', tag: '1.11.3', category: 'core' },
-      { id: 'img-3', image: 'quay.io/cilium/cilium', tag: 'v1.16.2', category: 'cni' },
-      { id: 'img-4', image: 'longhornio/longhorn-manager', tag: 'v1.7.2', category: 'storage' },
+      { id: 'img-1', image: 'rancher/pause', tag: '3.10', category: 'core' },
+      { id: 'img-2', image: 'rancher/mirrored-coredns-coredns', tag: '1.14.6', category: 'core' },
+      { id: 'img-3', image: 'quay.io/cilium/cilium', tag: 'v1.20.2', category: 'cni' },
+      { id: 'img-4', image: 'longhornio/longhorn-manager', tag: 'v1.11.3', category: 'storage' },
     ],
   },
-  '3.5': {
-    generation: '3.5',
-    label: 'SUSE Edge 3.5 (Previous Stable)',
-    releaseDate: 'Q1 2026',
+  '3.6.2': {
+    generation: '3.6.2',
+    label: 'SUSE Edge 3.6.2 (Previous Stable)',
+    releaseDate: 'Oct 2026',
     status: 'previous-stable',
-    eibVersion: '3.5.2',
+    eibVersion: '1.3.4',
     freeOsName: 'openSUSE Leap (Immutable Mode)',
     freeOsVersion: '16.1',
     freeIsoUrlX86: 'https://download.opensuse.org/distribution/leap/16.1/iso/openSUSE-Leap-16.1-x86_64-Current.iso',
@@ -394,21 +397,21 @@ export const EDGE_VERSION_PRESETS: Record<EdgeGeneration, EdgeVersionPreset> = {
     freeIsoUrlArm: 'https://download.opensuse.org/ports/aarch64/distribution/leap/16.1/iso/openSUSE-Leap-16.1-aarch64-Current.iso',
     freeIsoSha256Arm: '7b2c918e9821d3f8205b38f8373da9b5e523f04495c0cbe25ef1df11b2b8e391',
     commercialOsName: 'SUSE Linux Enterprise Micro',
-    commercialOsVersion: '5.5',
-    commercialIsoUrlX86: 'https://updates.suse.com/SUSE/Products/SLE-Micro/5.5/x86_64/product/iso/SLE-Micro-5.5-DVD-x86_64-GM-Media1.iso',
-    commercialIsoSha256X86: 'c2a06273c002dcda38d9951279cd4ee0eb42945eeb479510df49a3aafe1b2775',
-    commercialIsoUrlArm: 'https://updates.suse.com/SUSE/Products/SLE-Micro/5.5/aarch64/product/iso/SLE-Micro-5.5-DVD-aarch64-GM-Media1.iso',
-    commercialIsoSha256Arm: '6781298dea52199044a30186d57e96964b1d4a771201a8c9315a2737a50b0e44',
-    defaultRke2Version: 'v1.30.5+rke2r1',
-    defaultK3sVersion: 'v1.30.5+k3s1',
-    testedCni: ['cilium', 'canal', 'calico', 'flannel'],
+    commercialOsVersion: '6.2',
+    commercialIsoUrlX86: 'https://updates.suse.com/SUSE/Products/SLE-Micro/6.2/x86_64/product/iso/SL-Micro-6.2-DVD-x86_64-GM-Media1.iso',
+    commercialIsoSha256X86: 'd3b07384d113edec49eaa6238ad5ff00fc53a56ffc58a620e0d5a4bbff2c3886',
+    commercialIsoUrlArm: 'https://updates.suse.com/SUSE/Products/SLE-Micro/6.2/aarch64/product/iso/SL-Micro-6.2-DVD-aarch64-GM-Media1.iso',
+    commercialIsoSha256Arm: '78923a9efb63200155b41297e68fa7075c2e5b882312b9d0426b3848b61c1e55',
+    defaultRke2Version: 'v1.35.8+rke2r1',
+    defaultK3sVersion: 'v1.35.8+k3s1',
+    testedCni: ['cilium', 'calico', 'canal', 'flannel'],
     recommendedCharts: [
       {
         id: 'chart-metallb',
         name: 'metallb',
         repository: 'https://metallb.github.io/metallb',
         chart: 'metallb',
-        version: '0.13.12',
+        version: '0.15.3',
         targetNamespace: 'metallb-system',
         createNamespace: true,
       },
@@ -417,15 +420,25 @@ export const EDGE_VERSION_PRESETS: Record<EdgeGeneration, EdgeVersionPreset> = {
         name: 'longhorn',
         repository: 'https://charts.longhorn.io',
         chart: 'longhorn',
-        version: '1.6.2',
+        version: '1.11.2',
         targetNamespace: 'longhorn-system',
+        createNamespace: true,
+      },
+      {
+        id: 'chart-nginx-ingress',
+        name: 'ingress-nginx',
+        repository: 'https://kubernetes.github.io/ingress-nginx',
+        chart: 'ingress-nginx',
+        version: '4.15.1',
+        targetNamespace: 'ingress-nginx',
         createNamespace: true,
       },
     ],
     recommendedImages: [
-      { id: 'img-1', image: 'rancher/pause', tag: '3.6', category: 'core' },
-      { id: 'img-2', image: 'rancher/mirrored-coredns-coredns', tag: '1.10.1', category: 'core' },
-      { id: 'img-3', image: 'quay.io/cilium/cilium', tag: 'v1.15.7', category: 'cni' },
+      { id: 'img-1', image: 'rancher/pause', tag: '3.10', category: 'core' },
+      { id: 'img-2', image: 'rancher/mirrored-coredns-coredns', tag: '1.14.6', category: 'core' },
+      { id: 'img-3', image: 'quay.io/cilium/cilium', tag: 'v1.19.6', category: 'cni' },
+      { id: 'img-4', image: 'longhornio/longhorn-manager', tag: 'v1.11.2', category: 'storage' },
     ],
   },
 };
@@ -438,8 +451,8 @@ export const INITIAL_CONFIG_STATE: EIBConfigState = {
   environmentMode: 'free',
   targetArch: 'x86_64',
   kiwiPrepatch: false,
-  baseIsoUrl: EDGE_VERSION_PRESETS['3.6'].freeIsoUrlX86,
-  baseIsoSha256: EDGE_VERSION_PRESETS['3.6'].freeIsoSha256X86,
+  baseIsoUrl: EDGE_VERSION_PRESETS['3.6.3'].freeIsoUrlX86,
+  baseIsoSha256: EDGE_VERSION_PRESETS['3.6.3'].freeIsoSha256X86,
   proxy: {
     enabled: false,
     httpProxy: 'http://proxy.corp.internal:8080',
@@ -455,18 +468,18 @@ export const INITIAL_CONFIG_STATE: EIBConfigState = {
     sccUrl: 'https://scc.suse.com',
   },
   versions: {
-    edgeGeneration: '3.6',
-    eibVersion: '3.6.0',
-    baseOsName: 'openSUSE Leap (Immutable Mode)',
-    baseOsVersion: '16.1',
+    edgeGeneration: '3.6.3',
+    eibVersion: EDGE_VERSION_PRESETS['3.6.3'].eibVersion,
+    baseOsName: EDGE_VERSION_PRESETS['3.6.3'].freeOsName,
+    baseOsVersion: EDGE_VERSION_PRESETS['3.6.3'].freeOsVersion,
     k8sEngine: 'rke2',
-    k8sVersion: 'v1.31.2+rke2r1',
+    k8sVersion: EDGE_VERSION_PRESETS['3.6.3'].defaultRke2Version,
     cniPlugin: 'cilium',
   },
   k8sClusterToken: 'edge-cluster-secret-token-' + Math.random().toString(36).substring(2, 10),
   apiServerVip: '192.168.10.10',
-  helmCharts: [...EDGE_VERSION_PRESETS['3.6'].recommendedCharts],
-  containerImages: [...EDGE_VERSION_PRESETS['3.6'].recommendedImages],
+  helmCharts: [...EDGE_VERSION_PRESETS['3.6.3'].recommendedCharts],
+  containerImages: [...EDGE_VERSION_PRESETS['3.6.3'].recommendedImages],
   targetDisk: '/dev/nvme0n1',
   customTargetDisk: '/dev/sdb',
   rootPasswordHash: '$6$rounds=656000$edgecluster$vR.89eK2XJ43fJkQ6oP2Fk8K9dJ3mN8L1oQ2W4eR5tY6uI7oP8aS9dF0gH1jK2lZ3x',

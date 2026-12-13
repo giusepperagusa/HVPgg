@@ -91,7 +91,7 @@ export const TabVersions: React.FC<TabVersionsProps> = ({
 
       {/* Generation Selection Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {(['3.6', '3.5'] as EdgeGeneration[]).map((gen) => {
+        {(['3.6.3', '3.6.2'] as EdgeGeneration[]).map((gen) => {
           const p = EDGE_VERSION_PRESETS[gen];
           const isSelected = currentGen === gen;
 

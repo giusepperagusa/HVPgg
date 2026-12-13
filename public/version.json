@@ -1,9 +1,9 @@
 {
-  "version": "1.4.9",
+  "version": "1.4.10",
   "name": "HVPgg Wizard (Hardware to Value Project \"green generation\")",
   "shortName": "HVPgg Wizard",
-  "buildTime": "2026-12-13T19:15:00Z",
-  "releaseNotes": "Eliminated Chrome/Firefox sticky overscroll trembling on the 5-stage top bar and bottom attribution dock by isolating scrolling strictly inside <main> on desktop and stabilizing footer layout."
+  "buildTime": "2026-12-13T21:45:00Z",
+  "releaseNotes": "Updated reference component defaults to SUSE Edge 3.6.3 (RKE2/K3s v1.35.9, EIB v1.3.4, SL Micro 6.2, Longhorn 1.11.3, MetalLB 0.15.3, Cilium v1.20.2) and aligned the Previous Stable preset to SUSE Edge 3.6.2."
 }
 
 

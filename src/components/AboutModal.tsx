@@ -609,14 +609,41 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
           {/* TAB 3: FULL CHANGELOG */}
           {activeTab === 'changelog' && (
             <div className="space-y-6">
-              {/* Release 1.4.9 */}
+              {/* Release 1.4.10 */}
               <div className="p-4 rounded-xl bg-slate-850 border border-emerald-500/50 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-base text-white">v1.4.9</span>
+                    <span className="font-mono font-bold text-base text-white">v1.4.10</span>
                     <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-950 text-emerald-400 border border-emerald-700">
                       Latest Release
                     </span>
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                      SUSE Edge 3.6.3 &amp; 3.6.2 Baselines
+                    </span>
+                  </div>
+                  <span className="text-xs text-slate-500 font-mono">2026-12-13</span>
+                </div>
+
+                <div className="space-y-2 text-xs">
+                  <h5 className="font-bold text-slate-200 uppercase tracking-wider text-[11px]">
+                    Updated Reference Component Presets to SUSE Edge 3.6.3 / 3.6.2
+                  </h5>
+                  <ul className="list-disc list-inside space-y-1 text-slate-300">
+                    <li>
+                      <strong>Current Default (SUSE Edge 3.6.3):</strong> Updated default stack to <code className="font-mono text-cyan-300">RKE2 / K3s v1.35.9</code>, <code className="font-mono text-cyan-300">EIB v1.3.4</code>, <code className="font-mono text-cyan-300">SL Micro 6.2</code>, <code className="font-mono text-cyan-300">Longhorn 1.11.3</code>, <code className="font-mono text-cyan-300">MetalLB 0.15.3</code>, <code className="font-mono text-cyan-300">Ingress-NGINX 4.15.1</code>, and <code className="font-mono text-cyan-300">Cilium v1.20.2</code>.
+                    </li>
+                    <li>
+                      <strong>Previous Stable (SUSE Edge 3.6.2):</strong> Updated previous-stable baseline to <code className="font-mono text-cyan-300">SUSE Edge 3.6.2</code> (<code className="font-mono text-cyan-300">v1.35.8</code>, <code className="font-mono text-cyan-300">Longhorn 1.11.2</code>, <code className="font-mono text-cyan-300">Cilium v1.19.6</code>) with seamless legacy profile migration.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Release 1.4.9 */}
+              <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono font-bold text-base text-white">v1.4.9</span>
                     <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                       Viewport Scroll Stability Fix
                     </span>

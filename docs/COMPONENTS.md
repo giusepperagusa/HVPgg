@@ -10,18 +10,18 @@ All built-in parameters, version presets, download URLs, expected ISO SHA-256 ch
 
 ## 1. Tested SUSE Edge Reference Matrix
 
-HVPgg Wizard tracks upstream **SUSE Edge** validated baselines while keeping top-level UI modes version-agnostic (`openSUSE Leap (Immutable Mode)` and `SUSE Linux Enterprise Micro`). Specific version numbers are confined to configuration state and the on-demand **Advanced Stack Overrides** modal (`AdvancedStackModal.tsx`).
+HVPgg Wizard tracks upstream **SUSE Edge** validated baselines (per the [SUSE Edge 3.6 Release Notes](https://documentation.suse.com/suse-edge/3.6/html/edge/release-notes.html)) while keeping top-level UI modes version-agnostic (`openSUSE Leap (Immutable Mode)` and `SUSE Linux Enterprise Micro`). Specific version numbers are confined to configuration state and the on-demand **Advanced Stack Overrides** modal (`AdvancedStackModal.tsx`).
 
-| Component | SUSE Edge 3.6 (Current Default) | SUSE Edge 3.5 (Previous Stable) |
+| Component | SUSE Edge 3.6.3 (Current Default) | SUSE Edge 3.6.2 (Previous Stable) |
 |---|---|---|
-| **EIB Tooling Engine** | `v3.6.0` | `v3.5.2` |
+| **EIB Tooling Engine** | `v1.3.4` (`edge/3.6` stream) | `v1.3.4` (`edge/3.6` stream) |
 | **Free Mode Base OS** | `openSUSE Leap (Immutable Mode)` (`16.1`) | `openSUSE Leap (Immutable Mode)` (`16.1`) |
-| **Commercial Mode Base OS** | `SUSE Linux Enterprise Micro` (`6.0`) | `SUSE Linux Enterprise Micro` (`5.5`) |
-| **Default RKE2 Version** | `v1.31.2+rke2r1` | `v1.30.5+rke2r1` |
-| **Default K3s Version** | `v1.31.2+k3s1` | `v1.30.5+k3s1` |
-| **Validated CNI Plugins** | `cilium`, `calico`, `canal`, `flannel` | `cilium`, `canal`, `calico`, `flannel` |
-| **Pre-bundled Helm Charts** | MetalLB `0.14.8`, Longhorn `1.7.2`, Ingress-NGINX `4.11.3` | MetalLB `0.13.12`, Longhorn `1.6.2` |
-| **Edge 3.6 Recommended OCI Images** | `rancher/pause:3.6`, `rancher/mirrored-coredns-coredns:1.11.3`, `quay.io/cilium/cilium:v1.16.2`, `longhornio/longhorn-manager:v1.7.2` | `rancher/pause:3.6`, `rancher/mirrored-coredns-coredns:1.10.1`, `quay.io/cilium/cilium:v1.15.7` |
+| **Commercial Mode Base OS** | `SUSE Linux Enterprise Micro` (`6.2`) | `SUSE Linux Enterprise Micro` (`6.2`) |
+| **Default RKE2 Version** | `v1.35.9+rke2r1` | `v1.35.8+rke2r1` |
+| **Default K3s Version** | `v1.35.9+k3s1` | `v1.35.8+k3s1` |
+| **Validated CNI Plugins** | `cilium`, `calico`, `canal`, `flannel` | `cilium`, `calico`, `canal`, `flannel` |
+| **Pre-bundled Helm Charts** | MetalLB `0.15.3`, Longhorn `1.11.3`, Ingress-NGINX `4.15.1` | MetalLB `0.15.3`, Longhorn `1.11.2`, Ingress-NGINX `4.15.1` |
+| **Recommended OCI Images** | `rancher/pause:3.10`, `rancher/mirrored-coredns-coredns:1.14.6`, `quay.io/cilium/cilium:v1.20.2`, `longhornio/longhorn-manager:v1.11.3` | `rancher/pause:3.10`, `rancher/mirrored-coredns-coredns:1.14.6`, `quay.io/cilium/cilium:v1.19.6`, `longhornio/longhorn-manager:v1.11.2` |
 
 ---
 
