@@ -624,6 +624,12 @@ export function generateChangelogMarkdown(): string {
 
 All notable changes to HVPgg Wizard and the HVPgg (Hardware to Value Project "green generation") infrastructure platform are documented here.
 
+## [1.4.6] - 2026-12-13
+### Changed & Organized
+- **Modular Documentation Hub (\`docs/\`)**: Centralized detailed documentation into dedicated files (\`HISTORY.md\`, \`LAYERS.md\`, \`COMPONENTS.md\`, \`LAYOUT.md\`, \`PROVISIONING.md\`, \`DEVELOPMENT.md\`) eliminating cross-file duplication.
+- **Engineering Constitution (\`AGENTS.md\` & \`CLAUDE.md\`)**: Replaced \`AI_MAINTENANCE_GUIDELINES.md\` with streamlined \`AGENTS.md\` (plus \`CLAUDE.md\` symlink) holding directives and release checklists, citing \`docs/\` modules.
+- **Deduplicated \`README.md\`**: Streamlined \`README.md\` to disclaimers, overview, and links to dedicated documentation files.
+
 ## [1.4.5] - 2026-11-09
 ### Changed & Hardened
 - **Codified Directives for Future AI & Human Engineers**: Documented Directives 10 (Strict Accessibility), 11 (Minimal Dependencies), and 12 (Viewport Ergonomics & Clean UI) in \`AI_MAINTENANCE_GUIDELINES.md\` and \`README.md\`.

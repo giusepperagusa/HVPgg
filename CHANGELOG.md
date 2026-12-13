@@ -5,6 +5,12 @@ All notable changes to HVPgg Wizard and the HVPgg (Hardware to Value Project "gr
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.6] - 2026-12-13
+### Changed & Organized
+- **Modular Documentation Hub (`docs/`)**: Created dedicated, centralized documentation modules (`docs/HISTORY.md`, `docs/LAYERS.md`, `docs/COMPONENTS.md`, `docs/LAYOUT.md`, `docs/PROVISIONING.md`, and `docs/DEVELOPMENT.md`) to eliminate duplication across top-level files.
+- **Engineering Constitution (`AGENTS.md` & `CLAUDE.md`)**: Migrated core directives, target audience, and the maintenance/release checklist from `AI_MAINTENANCE_GUIDELINES.md` into `AGENTS.md`, added a `CLAUDE.md` symbolic link pointing to `AGENTS.md`, and removed `AI_MAINTENANCE_GUIDELINES.md`.
+- **Streamlined `README.md`**: Removed duplicated architectural tables and component lists from `README.md`, preserving essential disclaimers, project overview, quickstart summary, and clean citations to `docs/` and `AGENTS.md`.
+
 ## [1.4.5] - 2026-11-09
 ### Changed & Hardened
 - **Codified Directives for Future AI & Human Engineers**:

@@ -609,14 +609,44 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
           {/* TAB 3: FULL CHANGELOG */}
           {activeTab === 'changelog' && (
             <div className="space-y-6">
-              {/* Release 1.4.5 */}
+              {/* Release 1.4.6 */}
               <div className="p-4 rounded-xl bg-slate-850 border border-emerald-500/50 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-base text-white">v1.4.5</span>
+                    <span className="font-mono font-bold text-base text-white">v1.4.6</span>
                     <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-950 text-emerald-400 border border-emerald-700">
                       Latest Release
                     </span>
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                      Modular Docs & AGENTS.md
+                    </span>
+                  </div>
+                  <span className="text-xs text-slate-500 font-mono">2026-12-13</span>
+                </div>
+
+                <div className="space-y-2 text-xs">
+                  <h5 className="font-bold text-slate-200 uppercase tracking-wider text-[11px]">
+                    Centralized Documentation Hub (docs/), AGENTS.md & CLAUDE.md Symlink
+                  </h5>
+                  <ul className="list-disc list-inside space-y-1 text-slate-300">
+                    <li>
+                      <strong>Modular Documentation Hub (<code className="font-mono text-cyan-300">docs/</code>):</strong> Extracted evolutionary lineage (<code className="font-mono text-cyan-300">HISTORY.md</code>), 6-layer architecture (<code className="font-mono text-cyan-300">LAYERS.md</code>), component baselines (<code className="font-mono text-cyan-300">COMPONENTS.md</code>), repo mapping (<code className="font-mono text-cyan-300">LAYOUT.md</code>), provisioning domain logic (<code className="font-mono text-cyan-300">PROVISIONING.md</code>), and dev/CI guide (<code className="font-mono text-cyan-300">DEVELOPMENT.md</code>).
+                    </li>
+                    <li>
+                      <strong>Engineering Constitution (<code className="font-mono text-cyan-300">AGENTS.md</code> + <code className="font-mono text-cyan-300">CLAUDE.md</code>):</strong> Migrated hard directives and release checklists from <code className="font-mono text-slate-400">AI_MAINTENANCE_GUIDELINES.md</code> into <code className="font-mono text-cyan-300">AGENTS.md</code> with a <code className="font-mono text-cyan-300">CLAUDE.md</code> symlink.
+                    </li>
+                    <li>
+                      <strong>Deduplicated <code className="font-mono text-cyan-300">README.md</code>:</strong> Streamlined top-level overview to essential disclaimers, scope summary, and citations to dedicated documentation modules.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Release 1.4.5 */}
+              <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono font-bold text-base text-white">v1.4.5</span>
                     <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                       Developer Directives & Bounce-Free Viewport
                     </span>
