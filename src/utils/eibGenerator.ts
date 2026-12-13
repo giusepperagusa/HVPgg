@@ -624,6 +624,10 @@ export function generateChangelogMarkdown(): string {
 
 All notable changes to HVPgg Wizard and the HVPgg (Hardware to Value Project "green generation") infrastructure platform are documented here.
 
+## [1.4.8] - 2026-12-13
+### Documented
+- **Hosting & Release Availability**: Documented across \`README.md\`, \`AGENTS.md\`, and \`docs/\` that the application compiles to purely static web assets hostable on any web site, with updated releases generally published at \`https://hvpgg-wizard.ai.studio/\`.
+
 ## [1.4.7] - 2026-12-13
 ### Added & Cross-Referenced
 - **Community Governance (\`docs/CODE_OF_CONDUCT.md\`)**: Added Contributor Covenant 3.0 with incident reporting via native GitHub channels.

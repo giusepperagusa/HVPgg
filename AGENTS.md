@@ -5,7 +5,7 @@
 > **Project License**: `AGPL-3.0-only`  
 > **Compliance**: W3C PWA, WCAG Keyboard & ARIA Accessibility, POSIX/Bash Hardening, SUSE Edge 3.6/3.5 EIB & Kiwi Specifications
 
-This file is the **master operational constitution** for maintaining and extending **HVPgg** (*Hardware to Value Project "green generation"*) and **HVPgg Wizard** (the client-side provisioning app). Every human contributor and AI assistant MUST follow the hard directives and checklist below.
+This file is the **master operational constitution** for maintaining and extending **HVPgg** (*Hardware to Value Project "green generation"*) and **HVPgg Wizard** (the static, client-side provisioning app developed using **Google AI Studio**). Every human contributor and AI assistant MUST follow the hard directives and checklist below.
 
 ---
 
@@ -18,7 +18,7 @@ All project background, layer specifications, component baselines, workflows, an
 - **[`docs/COMPONENTS.md`](./docs/COMPONENTS.md)** — Tested SUSE Edge baselines, centralized defaults hub ([`src/config/eibDefaults.ts`](./src/config/eibDefaults.ts)), container images, and pruned dependency catalog.
 - **[`docs/LAYOUT.md`](./docs/LAYOUT.md)** — Repository directory structure, source file mapping, and exported `.zip` workspace layout.
 - **[`docs/PROVISIONING.md`](./docs/PROVISIONING.md)** — Environment modes, 1/3-node Raft quorum, NMState, QEMU ARM64 emulation, Kiwi, proxy, AES-GCM profile crypto, and PWA update mechanics.
-- **[`docs/DEVELOPMENT.md`](./docs/DEVELOPMENT.md)** — Build/test commands, rebuild-from-scratch recipe, CI/CD release workflow, and upstream links.
+- **[`docs/DEVELOPMENT.md`](./docs/DEVELOPMENT.md)** — Build/test commands, rebuild-from-scratch recipe, static hosting & CI/CD release workflow, and upstream links.
 - **[`docs/CONTRIBUTING.md`](./docs/CONTRIBUTING.md)** — Contribution workflow via GitHub Issues, Discussions, and Pull Requests.
 - **[`docs/CODE_OF_CONDUCT.md`](./docs/CODE_OF_CONDUCT.md)** — Contributor Covenant 3.0 standards and GitHub moderation reporting.
 - **[`docs/SECURITY.md`](./docs/SECURITY.md)** — Latest-version support policy and private GitHub Security Advisory disclosure process.
@@ -27,13 +27,13 @@ All project background, layer specifications, component baselines, workflows, an
 
 ## Inviolable Architectural Directives (Hard Constraints)
 
-### Directive 1: 100% Stateless & Client-Side Only
-- **No Backend Database or Telemetry**: Never introduce backend persistence, cloud databases, tracking beacons, or external analytics calls.
+### Directive 1: 100% Stateless, Static & Client-Side Only
+- **No Backend Database or Telemetry**: Never introduce backend persistence, server-side runtime dependencies, cloud databases, tracking beacons, or external analytics calls.
 - **In-Memory Execution**: State management, Web Crypto AES-GCM encryption, YAML generation, and `.zip` compilation MUST execute strictly inside browser memory.
 
-### Directive 2: Universal Subpath Deployment
-- The compiled app must deploy cleanly at `/` or any arbitrary HTTP subpath (e.g., `/apps/hvpgg/`).
-- `vite.config.ts` MUST preserve `base: './'`, `index.html` MUST use relative asset URLs (`./...`), and `public/manifest.webmanifest` MUST preserve `"id": "./"`, `"start_url": "./"`, and `"scope": "./"`.
+### Directive 2: Static Web Hosting & Universal Subpath Deployment
+- **Hostable Anywhere**: Because the build output (`dist/`) is purely static, the app can be hosted on any web site (e.g., Nginx, Apache, Caddy, GitHub Pages, S3/GCS, or local file servers) at `/` or any arbitrary HTTP subpath (e.g., `/apps/hvpgg/`). An updated instance is also generally made available shortly after each release at [`https://hvpgg-wizard.ai.studio/`](https://hvpgg-wizard.ai.studio/).
+- **Relative Configuration Enforcement**: `vite.config.ts` MUST preserve `base: './'`, `index.html` MUST use relative asset URLs (`./...`), and `public/manifest.webmanifest` MUST preserve `"id": "./"`, `"start_url": "./"`, and `"scope": "./"`.
 
 ### Directive 3: Supply-Chain Security & Subresource Integrity (SRI)
 - Any external CDN `<script>` in `index.html` MUST pin exact versions with valid `integrity="sha384-..."` and `crossorigin="anonymous"` attributes.

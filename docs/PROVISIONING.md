@@ -92,8 +92,9 @@ When enabled in Step 03 (*Security & Updates*):
 
 ---
 
-## 9. Offline PWA & Update Lifecycle
+## 9. Static Hosting, Offline PWA & Update Lifecycle
 
+- **Purely Static Deployment (`dist/`)**: Developed using **Google AI Studio**, the compiled application is completely static (`base: './'`) and can be hosted on any web site, subpath, or internal static server. An updated public instance is generally published shortly after each release at **[https://hvpgg-wizard.ai.studio/](https://hvpgg-wizard.ai.studio/)**.
 - **Precaching (`vite-plugin-pwa`)**: All HTML, JS, CSS, SVG, and manifest assets are precached via Workbox (`sw.js`) with `updateViaCache: 'none'` so air-gapped workstations can compose and export appliances fully offline.
 - **Live Online Update Detection (`PWAContext.tsx`)**: Polls `registration.update()` and cache-busted `./version.json` on boot, network reconnect (`online`), tab focus (`visibilitychange`), every 15 minutes, and manually via the header update button (automatically disabled with an explanatory tooltip when offline).
 - **Safe Skip-Waiting**: Never auto-reloads mid-form; displays a non-disruptive prompt (`PWAUpdateNotification.tsx`) that sends `{ type: 'SKIP_WAITING' }` only when clicked.

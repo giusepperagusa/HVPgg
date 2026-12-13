@@ -9,7 +9,7 @@
 | **Latest Release** *(see [`package.json`](../package.json) & [`CHANGELOG.md`](../CHANGELOG.md))* | :white_check_mark: **Supported** |
 | Older Releases | :x: Not Supported |
 
-Because **HVPgg Wizard** is distributed as a stateless Progressive Web App (PWA) and static bundle, users and operators should always upgrade to the latest release (via the in-app **Check Updates** action or by redeploying the latest distribution artifact).
+Because **HVPgg Wizard** is distributed as a stateless Progressive Web App (PWA) and purely static bundle (hostable on any web site), users and operators should always upgrade to the latest release—either via the in-app **Check Updates** action, by accessing the live hosted instance generally updated shortly after each release at **[https://hvpgg-wizard.ai.studio/](https://hvpgg-wizard.ai.studio/)**, or by redeploying the latest static distribution artifact.
 
 ---
 

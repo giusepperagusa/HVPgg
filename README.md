@@ -13,7 +13,7 @@
 
 **HVPgg** (**Hardware to Value Project "green generation"**) provides an opinionated, turnkey on-premises IT infrastructure appliance for Small-to-very-very-Small Business enterprises that have minimal-to-nonexistent IT teams or outsource IT completely, enabling them to focus on business value rather than infrastructure plumbing.
 
-**HVPgg Wizard** is the stateless, 100% client-side Progressive Web App (PWA) included in this repository that collects minimal, practical user parameters and compiles an automated Edge Image Builder (`EIB`) + `SUSE Kiwi` provisioning bundle (`.zip`) for 1-node or 3-node clusters.
+**HVPgg Wizard** is the stateless, purely **static** client-side Progressive Web App (PWA)—developed using **Google AI Studio**—that collects minimal, practical user parameters and compiles an automated Edge Image Builder (`EIB`) + `SUSE Kiwi` provisioning bundle (`.zip`) for 1-node or 3-node clusters. Because it compiles entirely to static browser assets, it **can be hosted on any web site** or subpath; an updated version is also generally made available shortly after each release is published at **[https://hvpgg-wizard.ai.studio/](https://hvpgg-wizard.ai.studio/)**.
 
 ---
 

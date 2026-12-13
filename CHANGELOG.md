@@ -5,6 +5,10 @@ All notable changes to HVPgg Wizard and the HVPgg (Hardware to Value Project "gr
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.8] - 2026-12-13
+### Documented
+- **Hosting, Distribution & Development Provenance**: Documented across `README.md`, `AGENTS.md`, `docs/HISTORY.md`, `docs/DEVELOPMENT.md`, `docs/PROVISIONING.md`, and `docs/SECURITY.md` that HVPgg Wizard was developed using Google AI Studio, compiles to a purely static bundle hostable on any web site, and has an updated live version generally made available shortly after each release at `https://hvpgg-wizard.ai.studio/`.
+
 ## [1.4.7] - 2026-12-13
 ### Added & Cross-Referenced
 - **Community Governance (`docs/CODE_OF_CONDUCT.md`)**: Adopted Contributor Covenant 3.0 Code of Conduct with moderation reporting via GitHub Discussions.

@@ -47,14 +47,19 @@ Follow these steps to initialize an identical clean project from zero:
 
 ---
 
-## 3. Continuous Integration & GitHub Releases
+## 3. Continuous Integration, Static Hosting & GitHub Releases
+
+**HVPgg Wizard** was developed using **Google AI Studio** and compiles to purely static web assets (`dist/`) with relative path resolution (`base: './'`). As a result, it can be hosted directly on any web site, static object bucket, CDN, or subpath without any server-side backend.
+
+An updated hosted version is generally made available shortly after each release is published at:
+- **[https://hvpgg-wizard.ai.studio/](https://hvpgg-wizard.ai.studio/)**
 
 Automated workflows live in [`.github/workflows/release.yml`](../.github/workflows/release.yml). On pushes to `main`, `v*` version tags, or manual `workflow_dispatch`:
 1. Installs dependencies on `ubuntu-24.04` (Node.js 22).
 2. Runs static type checking (`npm run lint`) and unit tests (`npm test`).
 3. Compiles the production bundle (`npm run build`).
 4. Packages distribution tarballs:
-   - `hvpgg-wizard-dist-v${VERSION}.tar.gz` (compiled static web app from `dist/`)
+   - `hvpgg-wizard-dist-v${VERSION}.tar.gz` (compiled static web app from `dist/`, ready to deploy on any web site)
    - `hvpgg-wizard-src-v${VERSION}.tar.gz` (complete clean source tree)
 5. Extracts release notes matching `## [${VERSION}]` from `CHANGELOG.md` and publishes a GitHub Release.
 

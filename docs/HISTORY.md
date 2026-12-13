@@ -20,7 +20,7 @@ To maintain clean architectural boundaries, the codebase distinguishes between t
 | Scope | Name | Responsibility |
 |---|---|---|
 | **Overarching Platform & Stack** | **HVPgg** (*Hardware to Value Project "green generation"*) | Encompasses software curation, declarative configuration templates, the 6-layer infrastructure stack, and the resulting installed on-premises business appliances (which operate autonomously once installed). |
-| **Browser Provisioning Tool** | **HVPgg Wizard** | The stateless client-side Progressive Web App (PWA) that gathers minimal user-known parameters (hardware count, resource tier, network IPs, commercial status) and compiles an executable Edge Image Builder (EIB) + Kiwi provisioning workspace ZIP. |
+| **Browser Provisioning Tool** | **HVPgg Wizard** | The stateless, static client-side Progressive Web App (PWA)—developed using **Google AI Studio**—that gathers minimal user-known parameters (hardware count, resource tier, network IPs, commercial status) and compiles an executable Edge Image Builder (EIB) + Kiwi provisioning workspace ZIP. It can be hosted on any web site; an updated release is generally available shortly after publication at [https://hvpgg-wizard.ai.studio/](https://hvpgg-wizard.ai.studio/). |
 
 ---
 
