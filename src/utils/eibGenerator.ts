@@ -624,6 +624,12 @@ export function generateChangelogMarkdown(): string {
 
 All notable changes to HVPgg Wizard and the HVPgg (Hardware to Value Project "green generation") infrastructure platform are documented here.
 
+## [1.4.7] - 2026-12-13
+### Added & Cross-Referenced
+- **Community Governance (\`docs/CODE_OF_CONDUCT.md\`)**: Added Contributor Covenant 3.0 with incident reporting via native GitHub channels.
+- **Contribution Guide (\`docs/CONTRIBUTING.md\`)**: Added contributor onboarding referencing \`AGENTS.md\`, \`docs/\` specs, and GitHub Discussions/Issues/PR workflows.
+- **Security Policy (\`docs/SECURITY.md\`)**: Defined latest-release-only support policy and private GitHub Security Advisory reporting, cited across project docs.
+
 ## [1.4.6] - 2026-12-13
 ### Changed & Organized
 - **Modular Documentation Hub (\`docs/\`)**: Centralized detailed documentation into dedicated files (\`HISTORY.md\`, \`LAYERS.md\`, \`COMPONENTS.md\`, \`LAYOUT.md\`, \`PROVISIONING.md\`, \`DEVELOPMENT.md\`) eliminating cross-file duplication.

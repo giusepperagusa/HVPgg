@@ -73,6 +73,9 @@ Automated workflows live in [`.github/workflows/release.yml`](../.github/workflo
 
 ## Related Documentation
 
+- [Contributing Guide](./CONTRIBUTING.md)
+- [Code of Conduct](./CODE_OF_CONDUCT.md)
+- [Security Policy](./SECURITY.md)
 - [Developer & AI Constitution](../AGENTS.md)
 - [Repository Layout & Module Mapping](./LAYOUT.md)
 - [Tested Component Baselines & Defaults](./COMPONENTS.md)

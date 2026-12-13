@@ -19,6 +19,9 @@ All project background, layer specifications, component baselines, workflows, an
 - **[`docs/LAYOUT.md`](./docs/LAYOUT.md)** — Repository directory structure, source file mapping, and exported `.zip` workspace layout.
 - **[`docs/PROVISIONING.md`](./docs/PROVISIONING.md)** — Environment modes, 1/3-node Raft quorum, NMState, QEMU ARM64 emulation, Kiwi, proxy, AES-GCM profile crypto, and PWA update mechanics.
 - **[`docs/DEVELOPMENT.md`](./docs/DEVELOPMENT.md)** — Build/test commands, rebuild-from-scratch recipe, CI/CD release workflow, and upstream links.
+- **[`docs/CONTRIBUTING.md`](./docs/CONTRIBUTING.md)** — Contribution workflow via GitHub Issues, Discussions, and Pull Requests.
+- **[`docs/CODE_OF_CONDUCT.md`](./docs/CODE_OF_CONDUCT.md)** — Contributor Covenant 3.0 standards and GitHub moderation reporting.
+- **[`docs/SECURITY.md`](./docs/SECURITY.md)** — Latest-version support policy and private GitHub Security Advisory disclosure process.
 
 ---
 
@@ -35,6 +38,7 @@ All project background, layer specifications, component baselines, workflows, an
 ### Directive 3: Supply-Chain Security & Subresource Integrity (SRI)
 - Any external CDN `<script>` in `index.html` MUST pin exact versions with valid `integrity="sha384-..."` and `crossorigin="anonymous"` attributes.
 - Generated `build.sh` scripts MUST verify base ISO files strictly with `sha256sum --check --status` and abort on any mismatch.
+- Security scope, latest-only support boundaries, and private vulnerability reporting rules are governed by [`docs/SECURITY.md`](./docs/SECURITY.md).
 
 ### Directive 4: Mandatory Version Bump & Dual Changelog Sync
 - **Every** code or documentation release change MUST increment the SemVer version in `package.json`, `public/version.json`, and `src/config/eibDefaults.ts` (`APP_METADATA.version`), AND append matching entries to:

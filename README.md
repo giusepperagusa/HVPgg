@@ -29,6 +29,9 @@ All detailed architectural, domain, baseline, and engineering documentation is c
 | **[`docs/LAYOUT.md`](./docs/LAYOUT.md)** | Complete repository layout, source module mapping, and exported workspace `.zip` bundle structure. |
 | **[`docs/PROVISIONING.md`](./docs/PROVISIONING.md)** | Provisioning mechanics: Free/Commercial duality, 1/3-node Raft quorum, NMState, ARM64 QEMU emulation, Kiwi, proxy, AES-GCM profile crypto, and PWA updates. |
 | **[`docs/DEVELOPMENT.md`](./docs/DEVELOPMENT.md)** | Local dev/test/build workflow, re-creation from scratch, CI/CD release pipeline, and official upstream links. |
+| **[`docs/CONTRIBUTING.md`](./docs/CONTRIBUTING.md)** | Guidelines for contributing via standard GitHub Discussions, Issues, and Pull Requests. |
+| **[`docs/CODE_OF_CONDUCT.md`](./docs/CODE_OF_CONDUCT.md)** | Contributor Covenant 3.0 community standards and incident reporting via GitHub channels. |
+| **[`docs/SECURITY.md`](./docs/SECURITY.md)** | Supported version policy (latest release only) and private GitHub Security Advisory reporting. |
 | **[`AGENTS.md`](./AGENTS.md)** *(symlink: [`CLAUDE.md`](./CLAUDE.md))* | Engineering constitution, inviolable directives, accessibility/UI standards, and release checklist for human & AI maintainers. |
 | **[`CHANGELOG.md`](./CHANGELOG.md)** | Chronological release notes adhering to Keep a Changelog & SemVer. |
 
@@ -43,6 +46,13 @@ All detailed architectural, domain, baseline, and engineering documentation is c
    chmod +x build.sh && ./build.sh
    ```
    See [`docs/PROVISIONING.md`](./docs/PROVISIONING.md) for host prerequisites (`podman`, `curl`, `sha256sum`) and workflow details.
+
+---
+
+## Community, Contributing & Security
+
+- **Contributing & Governance**: Please review our [`Code of Conduct`](./docs/CODE_OF_CONDUCT.md) and [`Contributing Guide`](./docs/CONTRIBUTING.md) before opening GitHub Discussions, Issues, or Pull Requests.
+- **Security Policy**: Only the latest released version is supported. Report vulnerabilities privately via GitHub Security Advisories as detailed in [`docs/SECURITY.md`](./docs/SECURITY.md).
 
 ---
 

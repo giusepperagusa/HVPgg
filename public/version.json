@@ -1,9 +1,9 @@
 {
-  "version": "1.4.6",
+  "version": "1.4.7",
   "name": "HVPgg Wizard (Hardware to Value Project \"green generation\")",
   "shortName": "HVPgg Wizard",
-  "buildTime": "2026-12-13T18:00:00Z",
-  "releaseNotes": "Reorganized project documentation into centralized docs/ modules (HISTORY, LAYERS, COMPONENTS, LAYOUT, PROVISIONING, DEVELOPMENT), established AGENTS.md (with CLAUDE.md symlink) as the streamlined developer constitution, and deduplicated README.md."
+  "buildTime": "2026-12-13T18:45:00Z",
+  "releaseNotes": "Added docs/CODE_OF_CONDUCT.md (Contributor Covenant 3.0), docs/CONTRIBUTING.md (GitHub workflows & verification), and docs/SECURITY.md (latest-release support & GitHub Security Advisories), and cross-referenced them across project documentation."
 }
 
 

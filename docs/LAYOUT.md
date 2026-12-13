@@ -10,12 +10,15 @@ This document provides the complete file structure and module mapping for the **
 ├── .github/workflows/
 │   └── release.yml                # CI lint, test, tarball packaging & GitHub Releases
 ├── docs/                          # Centralized modular documentation hub
+│   ├── CODE_OF_CONDUCT.md         # Contributor Covenant 3.0 community standards & GitHub reporting
 │   ├── COMPONENTS.md              # Tested Edge baselines, defaults hub & dependency catalog
+│   ├── CONTRIBUTING.md            # Standard GitHub contribution channels, PR workflow & checks
 │   ├── DEVELOPMENT.md             # Setup, rebuild from scratch, CI/CD & upstream references
 │   ├── HISTORY.md                 # Project mission, scope distinction & HVP -> HVPng -> HVPgg lineage
 │   ├── LAYERS.md                  # 6-Layer HVPgg Value Stack architecture specification
 │   ├── LAYOUT.md                  # THIS FILE: Repository & exported workspace mapping
-│   └── PROVISIONING.md            # Domain logic, quorum, Kiwi, QEMU, proxy, crypto & PWA details
+│   ├── PROVISIONING.md            # Domain logic, quorum, Kiwi, QEMU, proxy, crypto & PWA details
+│   └── SECURITY.md                # Supported version policy & private GitHub Security Advisory process
 ├── public/
 │   ├── icon.svg                   # Vector brand emblem (Hexagon Edge Chameleon)
 │   ├── icon-render.html           # Asset rendering helper page for raster PWA icons

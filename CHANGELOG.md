@@ -5,6 +5,12 @@ All notable changes to HVPgg Wizard and the HVPgg (Hardware to Value Project "gr
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.7] - 2026-12-13
+### Added & Cross-Referenced
+- **Community Governance (`docs/CODE_OF_CONDUCT.md`)**: Adopted Contributor Covenant 3.0 Code of Conduct with moderation reporting via GitHub Discussions.
+- **Contribution Guide (`docs/CONTRIBUTING.md`)**: Added contributor onboarding referencing centralized documentation (`AGENTS.md`, `docs/`) and standard GitHub Issues, Discussions, Pull Requests, and verification steps.
+- **Security Policy (`docs/SECURITY.md`)**: Documented strict latest-release-only support policy and private vulnerability reporting via GitHub Security Advisories, cross-referenced across `README.md`, `AGENTS.md`, `docs/DEVELOPMENT.md`, `docs/PROVISIONING.md`, and `docs/LAYOUT.md`.
+
 ## [1.4.6] - 2026-12-13
 ### Changed & Organized
 - **Modular Documentation Hub (`docs/`)**: Created dedicated, centralized documentation modules (`docs/HISTORY.md`, `docs/LAYERS.md`, `docs/COMPONENTS.md`, `docs/LAYOUT.md`, `docs/PROVISIONING.md`, and `docs/DEVELOPMENT.md`) to eliminate duplication across top-level files.

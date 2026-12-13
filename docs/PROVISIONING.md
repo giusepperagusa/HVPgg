@@ -102,6 +102,7 @@ When enabled in Step 03 (*Security & Updates*):
 
 ## Related Documentation
 
+- [Security Policy](./SECURITY.md)
 - [Project Mission & Evolutionary Lineage](./HISTORY.md)
 - [The 6-Layer Value Stack Architecture](./LAYERS.md)
 - [Tested Component Baselines & Defaults](./COMPONENTS.md)
