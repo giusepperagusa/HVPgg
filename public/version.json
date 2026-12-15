@@ -1,10 +1,7 @@
 {
-  "version": "1.4.10",
+  "version": "1.5.0",
   "name": "HVPgg Wizard (Hardware to Value Project \"green generation\")",
   "shortName": "HVPgg Wizard",
-  "buildTime": "2026-12-13T21:45:00Z",
-  "releaseNotes": "Updated reference component defaults to SUSE Edge 3.6.3 (RKE2/K3s v1.35.9, EIB v1.3.4, SL Micro 6.2, Longhorn 1.11.3, MetalLB 0.15.3, Cilium v1.20.2) and aligned the Previous Stable preset to SUSE Edge 3.6.2."
+  "buildTime": "2026-12-14T20:25:00Z",
+  "releaseNotes": "Added decoupled universal .zip Recipe Cartridge architecture with CSP-safe {{@ ... }} templating, branching, fragment includes, IndexedDB same-origin sync, AdvancedStackModal local cartridge override, and docs/CARTRIDGE.md."
 }
-
-
-

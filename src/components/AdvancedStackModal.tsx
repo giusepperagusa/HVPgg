@@ -20,6 +20,11 @@ import {
   Shield,
   Copy,
   Check,
+  Package,
+  Upload,
+  Download,
+  RefreshCw,
+  AlertTriangle,
 } from 'lucide-react';
 import {
   EIBConfigState,
@@ -27,6 +32,8 @@ import {
   EDGE_VERSION_PRESETS,
 } from '../types/eib';
 import { useModalDismiss } from '../hooks/useModalDismiss';
+import { useCartridge } from '../context/CartridgeContext';
+import { usePWA } from '../context/PWAContext';
 
 interface AdvancedStackModalProps {
   isOpen: boolean;
@@ -42,8 +49,26 @@ export const AdvancedStackModal: React.FC<AdvancedStackModalProps> = ({
   onChange,
 }) => {
   const [copiedHash, setCopiedHash] = React.useState(false);
+  const cartridgeFileInputRef = React.useRef<HTMLInputElement>(null);
+
+  const {
+    cartridge,
+    isSyncing,
+    statusMessage,
+    errorMessage,
+    importLocalCartridgeZip,
+    exportActiveCartridgeZip,
+    checkCartridgeUpdate,
+    resetToBuiltinCartridge,
+    clearMessages,
+  } = useCartridge();
+  const { isOnline } = usePWA();
 
   useModalDismiss(isOpen, onClose);
+
+  React.useEffect(() => {
+    if (!isOpen) clearMessages();
+  }, [isOpen, clearMessages]);
 
   if (!isOpen) return null;
 
@@ -400,6 +425,145 @@ export const AdvancedStackModal: React.FC<AdvancedStackModalProps> = ({
                 Length: {config.baseIsoSha256.length} characters (64 required for valid SHA-256).
               </p>
             </div>
+          </div>
+
+          {/* 4. Recipe Cartridge Engine (.zip Import, Sync & Override) */}
+          <div className="p-4 rounded-xl border border-slate-800 bg-slate-850/40 space-y-3.5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h4 className="font-bold text-white text-xs uppercase tracking-wider flex items-center gap-1.5">
+                  <Package className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>Recipe Cartridge Engine (.zip)</span>
+                </h4>
+                <p className="text-[11px] text-slate-400 mt-0.5">
+                  Decoupled implementation bundle supplying <code className="font-mono text-slate-300">build.sh</code>, Kiwi XML, Zypper repos, NMState templates, and OS defaults.
+                </p>
+              </div>
+
+              <span
+                className={`inline-flex items-center self-start sm:self-center px-2.5 py-0.5 rounded text-[10px] font-bold border ${
+                  cartridge.source === 'local-override'
+                    ? 'bg-amber-950/70 text-amber-300 border-amber-600/50'
+                    : cartridge.source === 'remote'
+                    ? 'bg-cyan-950/70 text-cyan-300 border-cyan-600/50'
+                    : 'bg-emerald-950/70 text-emerald-300 border-emerald-700/50'
+                }`}
+              >
+                {cartridge.source === 'local-override'
+                  ? 'Custom Local Override'
+                  : cartridge.source === 'remote'
+                  ? 'Synced Cartridge'
+                  : 'Built-in Default'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-[11px]">
+              <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                <span className="text-slate-500 block text-[10px] uppercase font-bold">Version</span>
+                <span className="font-mono font-bold text-emerald-400">
+                  v{cartridge.manifest.cartridgeVersion}
+                </span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                <span className="text-slate-500 block text-[10px] uppercase font-bold">Contract</span>
+                <span className="font-mono text-white">v{cartridge.manifest.contractVersion}</span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                <span className="text-slate-500 block text-[10px] uppercase font-bold">Entries</span>
+                <span className="font-mono text-slate-200">
+                  {Object.keys(cartridge.files).length +
+                    Object.keys(cartridge.fragments).length +
+                    Object.keys(cartridge.templates).length}{' '}
+                  items
+                </span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+                <span className="text-slate-500 block text-[10px] uppercase font-bold">SHA-256</span>
+                <span className="font-mono text-cyan-300" title={cartridge.sha256}>
+                  {cartridge.sha256.slice(0, 12)}...
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <input
+                ref={cartridgeFileInputRef}
+                type="file"
+                accept=".zip,application/zip"
+                className="hidden"
+                aria-label="Import local cartridge ZIP archive"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  e.target.value = '';
+                  if (file) {
+                    await importLocalCartridgeZip(file);
+                  }
+                }}
+              />
+
+              <button
+                type="button"
+                onClick={() => cartridgeFileInputRef.current?.click()}
+                disabled={isSyncing}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 focus:ring-2 focus:ring-emerald-500 outline-none transition disabled:opacity-50"
+              >
+                <Upload className="w-3.5 h-3.5" />
+                <span>Load Cartridge (.zip)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => void exportActiveCartridgeZip()}
+                disabled={isSyncing}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none transition disabled:opacity-50"
+              >
+                <Download className="w-3.5 h-3.5 text-cyan-400" />
+                <span>Download Active (.zip)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => void checkCartridgeUpdate(true)}
+                disabled={isSyncing || !isOnline || cartridge.source === 'local-override'}
+                title={
+                  !isOnline
+                    ? 'Offline — connect to internet to check cartridge updates'
+                    : cartridge.source === 'local-override'
+                    ? 'Reset custom local override first to receive upstream cartridge updates'
+                    : 'Check for same-origin cartridge updates'
+                }
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none transition disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 text-emerald-400 ${isSyncing ? 'animate-spin' : ''}`} />
+                <span>Check Update</span>
+              </button>
+
+              {cartridge.source !== 'builtin' && (
+                <button
+                  type="button"
+                  onClick={() => void resetToBuiltinCartridge()}
+                  disabled={isSyncing}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-950/50 hover:bg-amber-900/60 text-amber-300 border border-amber-700/50 focus:ring-2 focus:ring-emerald-500 outline-none transition disabled:opacity-50"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset to Built-in</span>
+                </button>
+              )}
+            </div>
+
+            {statusMessage && (
+              <div className="p-2.5 rounded-lg bg-emerald-950/50 border border-emerald-700/50 text-[11px] text-emerald-200 flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <span>{statusMessage}</span>
+              </div>
+            )}
+
+            {errorMessage && (
+              <div className="p-2.5 rounded-lg bg-rose-950/50 border border-rose-700/50 text-[11px] text-rose-200 flex items-center gap-2">
+                <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                <span>{errorMessage}</span>
+              </div>
+            )}
           </div>
         </div>
 

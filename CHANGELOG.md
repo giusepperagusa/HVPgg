@@ -5,6 +5,13 @@ All notable changes to HVPgg Wizard and the HVPgg (Hardware to Value Project "gr
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-14
+### Added & Architected
+- **Universal ZIP Recipe Cartridge Architecture**: Decoupled low-level OS, SUSE EIB, Kiwi, NMState, Zypper repository, and `build.sh` implementation details into a universal `.zip` cartridge bundle (`cartridge/` tree packed into `public/cartridge/hvpgg-cartridge.zip` + `version.json`).
+- **CSP-Safe `{{@ ... }}` Template & Branching Engine**: Implemented `src/utils/cartridgeTemplate.ts` (zero external dependencies, no `eval`) supporting variable filters, `if/elif/else` branching, loops (`each`), reusable fragment includes (`{{@include "..."}}`), and verbatim passthrough for static Helm/Bash files.
+- **Same-Origin Sync & Local Override (`AdvancedStackModal`)**: Added `CartridgeContext` with IndexedDB caching for silent same-origin cartridge updates (Option A) plus **Load / Download / Reset Cartridge (.zip)** controls inside `AdvancedStackModal` (Option C).
+- **Authoring & Templating Documentation (`docs/CARTRIDGE.md`)**: Added full documentation covering directory structure, `cartridge.yaml` routing rules, template filters, conditional branching, fragment reuse, and verification workflows across `README.md`, `AGENTS.md`, and `docs/`.
+
 ## [1.4.10] - 2026-12-13
 ### Changed
 - **SUSE Edge 3.6.3 (Current Default) & 3.6.2 (Previous Stable) Baselines**: Updated `EDGE_VERSION_PRESETS`, `INITIAL_CONFIG_STATE`, `AdvancedStackModal`, and `docs/COMPONENTS.md` to track the official SUSE Edge 3.6.3 stack (`RKE2`/`K3s` `v1.35.9`, `EIB v1.3.4`, `SL Micro 6.2`, `Longhorn 1.11.3`, `MetalLB 0.15.3`, `Ingress-NGINX 4.15.1`, `Cilium v1.20.2`, `CoreDNS 1.14.6`, `pause:3.10`) and shifted the Previous Stable preset to SUSE Edge 3.6.2 (`RKE2`/`K3s` `v1.35.8`, `Longhorn 1.11.2`, `Cilium v1.19.6`).

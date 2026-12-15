@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { EIBConfigState } from '../types/eib';
 import { buildWorkspaceTree, exportWorkspaceZip, WorkspaceFilePreview } from '../utils/zipExporter';
+import { useCartridge } from '../context/CartridgeContext';
 
 interface TabExportProps {
   config: EIBConfigState;
@@ -40,7 +41,8 @@ export const TabExport: React.FC<TabExportProps> = ({ config }) => {
   const [hashMatchStatus, setHashMatchStatus] = useState<'match' | 'mismatch' | null>(null);
   const [verifiedFileName, setVerifiedFileName] = useState<string | null>(null);
 
-  const workspaceFiles = useMemo(() => buildWorkspaceTree(config), [config]);
+  const { cartridge } = useCartridge();
+  const workspaceFiles = useMemo(() => buildWorkspaceTree(config), [config, cartridge]);
 
   const selectedFile = useMemo(
     () => workspaceFiles.find((f) => f.path === selectedFilePath) || workspaceFiles[0],

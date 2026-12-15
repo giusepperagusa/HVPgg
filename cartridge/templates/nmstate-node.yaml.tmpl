@@ -1,0 +1,27 @@
+# ============================================================================== #
+# NMState Node Network Specification: {{@ item.hostname }} ({{@ item.role | upper }}) #
+# Reference: https://nmstate.io/                                                  #
+# ============================================================================== #
+
+interfaces:
+  - name: {{@ item.interfaceName | yamlScalar }}
+    type: ethernet
+    state: up
+    mac-address: {{@ item.macAddress | yamlScalar }}
+    ipv4:
+      enabled: true
+      dhcp: false
+      address:
+        - ip: {{@ item.ipAddress }}
+          prefix-length: {{@ item.cidr }}
+routes:
+  config:
+    - destination: 0.0.0.0/0
+      next-hop-address: {{@ item.gateway }}
+      next-hop-interface: {{@ item.interfaceName | yamlScalar }}
+dns-resolver:
+  config:
+    server:
+{{@each item.dnsServers as dns}}
+      - {{@ dns | yamlScalar }}
+{{@/each}}

@@ -10,9 +10,10 @@ This guide covers local development, verification workflows, rebuilding the code
 |---|---|---|
 | `npm install` | Install dependencies | Populates `node_modules` from `package-lock.json` |
 | `npm run dev` | Start Vite dev server | Runs on `http://0.0.0.0:3000` |
+| `npm run cartridge:pack` | Run `tsx scripts/pack-cartridge.ts` | Packs `./cartridge/` into `public/cartridge/*.zip`, `version.json`, and `builtinCartridge.ts` |
 | `npm run lint` | Run `tsc --noEmit` | Strict static TypeScript analysis with zero build emit |
 | `npm test` | Run `tsx --test src/utils/*.test.ts` | Executes unit test suite (`eibGenerator.test.ts` & `profileSerializer.test.ts`) |
-| `npm run build` | Run `vite build` | Produces relative-path production assets in `dist/` |
+| `npm run build` | Run `vite build` | Packs cartridge (`prebuild`) and produces relative-path production assets in `dist/` |
 
 ---
 
@@ -58,9 +59,10 @@ Automated workflows live in [`.github/workflows/release.yml`](../.github/workflo
 1. Installs dependencies on `ubuntu-24.04` (Node.js 22).
 2. Runs static type checking (`npm run lint`) and unit tests (`npm test`).
 3. Compiles the production bundle (`npm run build`).
-4. Packages distribution tarballs:
+4. Packages distribution tarballs and standalone cartridge:
    - `hvpgg-wizard-dist-v${VERSION}.tar.gz` (compiled static web app from `dist/`, ready to deploy on any web site)
    - `hvpgg-wizard-src-v${VERSION}.tar.gz` (complete clean source tree)
+   - `hvpgg-cartridge-v${CARTRIDGE_VERSION}.zip` (standalone universal recipe cartridge importable via `AdvancedStackModal`)
 5. Extracts release notes matching `## [${VERSION}]` from `CHANGELOG.md` and publishes a GitHub Release.
 
 ---
@@ -78,6 +80,7 @@ Automated workflows live in [`.github/workflows/release.yml`](../.github/workflo
 
 ## Related Documentation
 
+- [Cartridge Authoring, Templating & Branching](./CARTRIDGE.md)
 - [Contributing Guide](./CONTRIBUTING.md)
 - [Code of Conduct](./CODE_OF_CONDUCT.md)
 - [Security Policy](./SECURITY.md)

@@ -81,6 +81,10 @@ jobs:
               --exclude='./release-artifacts' \
               --exclude='./dist' \
               -czvf "release-artifacts/hvpgg-wizard-src-v${VERSION}.tar.gz" .
+          # Package standalone universal recipe cartridge + SHA-256
+          CARTRIDGE_VERSION=$(node -p "require('./public/cartridge/version.json').cartridgeVersion")
+          cp public/cartridge/hvpgg-cartridge.zip "release-artifacts/hvpgg-cartridge-v${CARTRIDGE_VERSION}.zip"
+          (cd release-artifacts && sha256sum "hvpgg-cartridge-v${CARTRIDGE_VERSION}.zip" > "hvpgg-cartridge-v${CARTRIDGE_VERSION}.zip.sha256")
           ls -la release-artifacts/
 
       - name: Upload Build Artifacts
@@ -140,5 +144,7 @@ jobs:
           prerelease: false
           files: |
             release-artifacts/*.tar.gz
+            release-artifacts/*.zip
+            release-artifacts/*.sha256
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

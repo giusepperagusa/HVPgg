@@ -98,11 +98,13 @@ When enabled in Step 03 (*Security & Updates*):
 - **Precaching (`vite-plugin-pwa`)**: All HTML, JS, CSS, SVG, and manifest assets are precached via Workbox (`sw.js`) with `updateViaCache: 'none'` so air-gapped workstations can compose and export appliances fully offline.
 - **Live Online Update Detection (`PWAContext.tsx`)**: Polls `registration.update()` and cache-busted `./version.json` on boot, network reconnect (`online`), tab focus (`visibilitychange`), every 15 minutes, and manually via the header update button (automatically disabled with an explanatory tooltip when offline).
 - **Safe Skip-Waiting**: Never auto-reloads mid-form; displays a non-disruptive prompt (`PWAUpdateNotification.tsx`) that sends `{ type: 'SKIP_WAITING' }` only when clicked.
+- **Decoupled Recipe Cartridges (`cartridgeLoader.ts`)**: Low-level scripts (`build.sh`), Kiwi XML, Zypper `.repo` templates, and extra provisioning manifests live inside a universal `.zip` cartridge synced silently into IndexedDB from `./cartridge/hvpgg-cartridge.zip` or overridden locally via **Advanced Technical Stack**. See [`CARTRIDGE.md`](./CARTRIDGE.md).
 
 ---
 
 ## Related Documentation
 
+- [Cartridge Authoring, Templating & Branching](./CARTRIDGE.md)
 - [Security Policy](./SECURITY.md)
 - [Project Mission & Evolutionary Lineage](./HISTORY.md)
 - [The 6-Layer Value Stack Architecture](./LAYERS.md)

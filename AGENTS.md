@@ -17,6 +17,7 @@ All project background, layer specifications, component baselines, workflows, an
 - **[`docs/LAYERS.md`](./docs/LAYERS.md)** — The 6-layer HVPgg Value Stack architecture (`active` core vs. `modular-ready` business layers).
 - **[`docs/COMPONENTS.md`](./docs/COMPONENTS.md)** — Tested SUSE Edge baselines, centralized defaults hub ([`src/config/eibDefaults.ts`](./src/config/eibDefaults.ts)), container images, and pruned dependency catalog.
 - **[`docs/LAYOUT.md`](./docs/LAYOUT.md)** — Repository directory structure, source file mapping, and exported `.zip` workspace layout.
+- **[`docs/CARTRIDGE.md`](./docs/CARTRIDGE.md)** — Decoupled `.zip` recipe cartridge structure, `{{@ ... }}` templating syntax, branching, and authoring workflow.
 - **[`docs/PROVISIONING.md`](./docs/PROVISIONING.md)** — Environment modes, 1/3-node Raft quorum, NMState, QEMU ARM64 emulation, Kiwi, proxy, AES-GCM profile crypto, and PWA update mechanics.
 - **[`docs/DEVELOPMENT.md`](./docs/DEVELOPMENT.md)** — Build/test commands, rebuild-from-scratch recipe, static hosting & CI/CD release workflow, and upstream links.
 - **[`docs/CONTRIBUTING.md`](./docs/CONTRIBUTING.md)** — Contribution workflow via GitHub Issues, Discussions, and Pull Requests.

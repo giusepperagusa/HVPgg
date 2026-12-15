@@ -609,14 +609,44 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
           {/* TAB 3: FULL CHANGELOG */}
           {activeTab === 'changelog' && (
             <div className="space-y-6">
-              {/* Release 1.4.10 */}
+              {/* Release 1.5.0 */}
               <div className="p-4 rounded-xl bg-slate-850 border border-emerald-500/50 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-base text-white">v1.4.10</span>
+                    <span className="font-mono font-bold text-base text-white">v1.5.0</span>
                     <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-950 text-emerald-400 border border-emerald-700">
                       Latest Release
                     </span>
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                      Universal Recipe Cartridge Engine
+                    </span>
+                  </div>
+                  <span className="text-xs text-slate-500 font-mono">2026-12-14</span>
+                </div>
+
+                <div className="space-y-2 text-xs">
+                  <h5 className="font-bold text-slate-200 uppercase tracking-wider text-[11px]">
+                    Decoupled Universal .zip Cartridge Architecture &amp; Template Engine
+                  </h5>
+                  <ul className="list-disc list-inside space-y-1 text-slate-300">
+                    <li>
+                      <strong>Universal .zip Cartridge:</strong> Moved <code className="font-mono text-cyan-300">build.sh</code>, Kiwi XML, Zypper repos, NMState templates, and OS defaults into <code className="font-mono text-cyan-300">cartridge/</code> packed as <code className="font-mono text-cyan-300">hvpgg-cartridge.zip</code> with silent IndexedDB updates.
+                    </li>
+                    <li>
+                      <strong>CSP-Safe Templating &amp; Branching:</strong> Added dependency-free <code className="font-mono text-cyan-300">{'{{@ ... }}'}</code> substitution, filters, <code className="font-mono text-cyan-300">if/elif/else</code> branching, loops, and <code className="font-mono text-cyan-300">include</code> fragments immune to Bash and Helm template collisions.
+                    </li>
+                    <li>
+                      <strong>Local Operator Override &amp; Docs:</strong> Added Load / Download / Reset <code className="font-mono text-cyan-300">.zip</code> cartridge controls in <code className="font-mono text-cyan-300">AdvancedStackModal</code> and detailed authoring docs in <code className="font-mono text-cyan-300">docs/CARTRIDGE.md</code>.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Release 1.4.10 */}
+              <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono font-bold text-base text-white">v1.4.10</span>
                     <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                       SUSE Edge 3.6.3 &amp; 3.6.2 Baselines
                     </span>

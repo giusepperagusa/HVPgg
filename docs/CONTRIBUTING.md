@@ -32,7 +32,7 @@ Please review our centralized project documentation before modifying source file
    - **Single Source of Truth**: Centralize all OS URLs, versions, checksums, and images in [`src/config/eibDefaults.ts`](../src/config/eibDefaults.ts) (see [`COMPONENTS.md`](./COMPONENTS.md)).
    - **Roadmap Scope Discipline**: Do not invent or hardcode Layer 3–6 third-party applications until explicitly specified in the roadmap (see [`LAYERS.md`](./LAYERS.md)).
    - **Accessibility & Clean UI**: Ensure full keyboard operability, ARIA labels, `useModalDismiss` (`Esc` key close) on every dialog, and zero duplicate buttons/dependencies.
-2. **Domain & Layout Orientation**: Familiarize yourself with [`HISTORY.md`](./HISTORY.md), [`LAYOUT.md`](./LAYOUT.md), and [`PROVISIONING.md`](./PROVISIONING.md).
+2. **Domain & Layout Orientation**: Familiarize yourself with [`HISTORY.md`](./HISTORY.md), [`LAYOUT.md`](./LAYOUT.md), [`PROVISIONING.md`](./PROVISIONING.md), and [`CARTRIDGE.md`](./CARTRIDGE.md) (for editing `build.sh`, Kiwi XML, Zypper repos, or cartridge templates without changing UI code).
 
 ---
 

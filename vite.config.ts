@@ -20,10 +20,12 @@ export default defineConfig(() => {
           'pwa-maskable-512x512.png',
           'manifest.webmanifest',
           'version.json',
+          'cartridge/version.json',
+          'cartridge/hvpgg-cartridge.zip',
         ],
         manifest: false,
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,json,woff,woff2}'],
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,json,woff,woff2,zip}'],
           cleanupOutdatedCaches: true,
           clientsClaim: true,
           skipWaiting: false,

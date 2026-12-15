@@ -27,6 +27,7 @@ All detailed architectural, domain, baseline, and engineering documentation is c
 | **[`docs/LAYERS.md`](./docs/LAYERS.md)** | The 6-Layer HVPgg Value Stack specification (`active` infrastructure core + `modular-ready` business application layers). |
 | **[`docs/COMPONENTS.md`](./docs/COMPONENTS.md)** | Tested SUSE Edge component baselines (`3.6` / `3.5`), centralized settings hub ([`src/config/eibDefaults.ts`](./src/config/eibDefaults.ts)), and dependency catalog. |
 | **[`docs/LAYOUT.md`](./docs/LAYOUT.md)** | Complete repository layout, source module mapping, and exported workspace `.zip` bundle structure. |
+| **[`docs/CARTRIDGE.md`](./docs/CARTRIDGE.md)** | Recipe cartridge `.zip` architecture, authoring directory tree, `{{@ ... }}` templating, branching & fragment includes. |
 | **[`docs/PROVISIONING.md`](./docs/PROVISIONING.md)** | Provisioning mechanics: Free/Commercial duality, 1/3-node Raft quorum, NMState, ARM64 QEMU emulation, Kiwi, proxy, AES-GCM profile crypto, and PWA updates. |
 | **[`docs/DEVELOPMENT.md`](./docs/DEVELOPMENT.md)** | Local dev/test/build workflow, re-creation from scratch, CI/CD release pipeline, and official upstream links. |
 | **[`docs/CONTRIBUTING.md`](./docs/CONTRIBUTING.md)** | Guidelines for contributing via standard GitHub Discussions, Issues, and Pull Requests. |

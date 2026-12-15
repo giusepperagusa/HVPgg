@@ -21,6 +21,7 @@ import { DocsModal } from './components/DocsModal';
 import { ProfileManagerModal } from './components/ProfileManagerModal';
 import { ProfileConflictModal } from './components/ProfileConflictModal';
 import { PWAProvider } from './context/PWAContext';
+import { CartridgeProvider } from './context/CartridgeContext';
 import { PWAUpdateNotification } from './components/PWAUpdateNotification';
 import { useTheme } from './hooks/useTheme';
 import { useProfiles } from './hooks/useProfiles';
@@ -107,6 +108,7 @@ export default function App() {
 
   return (
     <PWAProvider>
+      <CartridgeProvider>
       <div className="min-h-dvh lg:h-dvh lg:overflow-hidden bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500 selection:text-white">
         {/* PWA Floating Update & Offline Alerts */}
         <PWAUpdateNotification />
@@ -228,7 +230,8 @@ export default function App() {
           }}
         />
       )}
-    </div>
-  </PWAProvider>
+      </div>
+      </CartridgeProvider>
+    </PWAProvider>
   );
 }

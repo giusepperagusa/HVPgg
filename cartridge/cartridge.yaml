@@ -1,0 +1,145 @@
+cartridgeVersion: "1.5.0"
+contractVersion: 1
+name: "HVPgg Official Recipe Cartridge"
+description: "Decoupled SUSE Edge EIB, Kiwi, NMState, Zypper repo, and build.sh implementation cartridge."
+buildDate: "2026-12-14"
+
+defaults:
+  baseImageFilenames:
+    free: "leap-base.iso"
+    commercial: "sl-micro-base.iso"
+
+  repoBundleFilenames:
+    free: "rpms/opensuse-leap.repo"
+    commercial: "rpms/sle-micro.repo"
+
+  containerImages:
+    eib:
+      free: "registry.opensuse.org/isv/suse/edge/eib/containerfile/suse/edge-image-builder:latest"
+      commercialTemplate: "registry.suse.com/edge/{{@ edgeStream }}/edge-image-builder:latest"
+    kiwi:
+      free: "registry.opensuse.org/virtualization/appliances/images/kiwi:latest"
+      commercialTemplate: "registry.suse.com/edge/{{@ edgeStream }}/kiwi-builder:latest"
+    qemuUserStatic: "multiarch/qemu-user-static"
+
+  repositoryEndpoints:
+    openSuseLeap:
+      ossRepoTemplate: "https://download.opensuse.org/distribution/leap/{{@ osVersion }}/repo/oss/"
+      updateRepoTemplate: "https://download.opensuse.org/update/leap/{{@ osVersion }}/oss/"
+      ossGpgKeyTemplate: "https://download.opensuse.org/distribution/leap/{{@ osVersion }}/repo/oss/repodata/repomd.xml.key"
+      updateGpgKeyTemplate: "https://download.opensuse.org/update/leap/{{@ osVersion }}/oss/repodata/repomd.xml.key"
+    sleMicro:
+      poolRepoTemplate: "https://updates.suse.com/SUSE/Products/SLE-Micro/{{@ osVersion }}/{{@ arch }}/product/?{{@ regCode }}"
+      updateRepoTemplate: "https://updates.suse.com/SUSE/Updates/SLE-Micro/{{@ osVersion }}/{{@ arch }}/update/?{{@ regCode }}"
+      kiwiProductSourceTemplate: "https://updates.suse.com/SUSE/Products/SLE-Micro/{{@ osVersion }}/{{@ arch }}/product/"
+
+  osPackages:
+    - curl
+    - jq
+    - vim
+    - bind-utils
+    - iptables
+    - iproute2
+    - ethtool
+    - conntrack-tools
+    - tar
+    - gzip
+    - nmstate
+
+  kiwiPackages:
+    free:
+      - patterns-base-transactional
+      - transactional-update
+      - btrfsprogs
+      - snapper
+      - kernel-default
+      - combustion
+      - ignition
+      - NetworkManager
+      - nmstate
+      - podman
+      - curl
+      - jq
+    commercial:
+      - patterns-microos-base
+      - kernel-default
+      - combustion
+      - ignition
+      - NetworkManager
+      - nmstate
+      - podman
+      - curl
+      - jq
+
+  kernelArgs:
+    - "console=ttyS0,115200"
+    - "console=tty0"
+    - "ignition.firstboot=1"
+    - "systemd.journald.forward_to_console=1"
+
+  systemdUnits:
+    - name: sshd.service
+      enable: true
+    - name: NetworkManager.service
+      enable: true
+
+definitionOverrides:
+  apiVersion: "1.0"
+  image:
+    imageType: iso
+  operatingSystem:
+    installer:
+      unattended: true
+    packages:
+      noGPGCheck: false
+
+files:
+  - source: "definition.yaml"
+    output: "definition.yaml"
+    mode: "definition-yaml"
+    description: "SUSE Edge Image Builder core definition recipe"
+
+  - source: "build.sh"
+    output: "build.sh"
+    mode: "template"
+    unixPermissions: "755"
+    description: "Hardened bash runner script with proxy, checksum & container orchestration"
+
+  - source: "manifests/helm-charts.yaml"
+    output: "manifests/helm-charts.yaml"
+    mode: "template"
+    description: "Configured Helm chart releases definition"
+    directoryDescription: "Kubernetes manifests & Helm values definitions"
+
+  - source: "templates/nmstate-node.yaml.tmpl"
+    output: "network/{{@ item.id }}.yaml"
+    mode: "template"
+    forEach: "activeNodes"
+    description: "NMState configuration for {{@ item.hostname }} ({{@ item.roleLabel }})"
+    directoryDescription: "NMState host networking declarations"
+
+  - source: "rpms/opensuse-leap.repo"
+    output: "rpms/opensuse-leap.repo"
+    mode: "template"
+    when: "isFree"
+    description: "Public openSUSE Leap (Immutable) repository configuration"
+    directoryDescription: "Zypper repository definitions for offline / mirror package resolution"
+
+  - source: "rpms/sle-micro.repo"
+    output: "rpms/sle-micro.repo"
+    mode: "template"
+    when: "isCommercial"
+    description: "Commercial SCC update repos"
+    directoryDescription: "Zypper repository definitions for offline / mirror package resolution"
+
+  - source: "kiwi-config/config.xml"
+    output: "kiwi-config/config.xml"
+    mode: "template"
+    when: "config.kiwiPrepatch"
+    description: "Kiwi appliance description file (config.xml)"
+    directoryDescription: "SUSE Kiwi containerized appliance build description"
+
+  - source: "README.md"
+    output: "README.md"
+    mode: "template"
+    description: "Quickstart instructions & official SUSE Edge documentation links"
