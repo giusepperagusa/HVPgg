@@ -29,7 +29,7 @@ const OUT_VERSION = path.join(OUT_DIR, 'version.json');
 const OUT_BUILTIN_TS = path.join(ROOT_DIR, 'src', 'config', 'builtinCartridge.ts');
 
 // Fixed UTC timestamp for reproducible ZIP builds
-const FIXED_ZIP_DATE = new Date('2026-12-14T00:00:00Z');
+const FIXED_ZIP_DATE = new Date('2026-12-15T00:00:00Z');
 
 function walkFilesSorted(baseDir: string, currentDir = baseDir): string[] {
   if (!fs.existsSync(currentDir)) return [];
@@ -250,7 +250,7 @@ export function getBuiltinCartridgeSeed(): LoadedCartridge {
     templates: JSON.parse(JSON.stringify(BUILTIN_CARTRIDGE_DATA.templates)),
     sha256: BUILTIN_CARTRIDGE_DATA.sha256,
     source: 'builtin',
-    loadedAt: BUILTIN_CARTRIDGE_DATA.manifest.buildDate || '2026-12-14',
+    loadedAt: BUILTIN_CARTRIDGE_DATA.manifest.buildDate || '2026-12-15',
   };
 }
 `;

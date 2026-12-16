@@ -31,6 +31,7 @@ import {
   EdgeGeneration,
   EDGE_VERSION_PRESETS,
 } from '../types/eib';
+import { SUPPORTED_CARTRIDGE_CONTRACT_VERSION } from '../types/cartridge';
 import { useModalDismiss } from '../hooks/useModalDismiss';
 import { useCartridge } from '../context/CartridgeContext';
 import { usePWA } from '../context/PWAContext';
@@ -436,7 +437,7 @@ export const AdvancedStackModal: React.FC<AdvancedStackModalProps> = ({
                   <span>Recipe Cartridge Engine (.zip)</span>
                 </h4>
                 <p className="text-[11px] text-slate-400 mt-0.5">
-                  Decoupled implementation bundle supplying <code className="font-mono text-slate-300">build.sh</code>, Kiwi XML, Zypper repos, NMState templates, and OS defaults.
+                  Decoupled implementation bundle supplying <code className="font-mono text-slate-300">definition.yaml</code>, <code className="font-mono text-slate-300">build.sh</code>, Kiwi config, Zypper repos, NMState templates, binary assets, and OS defaults.
                 </p>
               </div>
 
@@ -464,9 +465,19 @@ export const AdvancedStackModal: React.FC<AdvancedStackModalProps> = ({
                   v{cartridge.manifest.cartridgeVersion}
                 </span>
               </div>
-              <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+              <div
+                className="p-2.5 rounded-lg bg-slate-900 border border-slate-800"
+                title={`App supports up to cartridge contract v${SUPPORTED_CARTRIDGE_CONTRACT_VERSION}`}
+              >
                 <span className="text-slate-500 block text-[10px] uppercase font-bold">Contract</span>
-                <span className="font-mono text-white">v{cartridge.manifest.contractVersion}</span>
+                <span className="font-mono text-white">
+                  v{cartridge.manifest.contractVersion}
+                  {cartridge.manifest.contractVersion < SUPPORTED_CARTRIDGE_CONTRACT_VERSION && (
+                    <span className="text-slate-400 text-[10px] ml-1">
+                      (max v{SUPPORTED_CARTRIDGE_CONTRACT_VERSION})
+                    </span>
+                  )}
+                </span>
               </div>
               <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
                 <span className="text-slate-500 block text-[10px] uppercase font-bold">Entries</span>

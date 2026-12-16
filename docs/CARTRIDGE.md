@@ -128,13 +128,13 @@ files:
 
 ```yaml
 cartridgeVersion: "1.6.0"          # SemVer string compared during updates
-contractVersion: 1                 # Set to 1 for standard recipes, or 2 when using v2 features (<= SUPPORTED_CARTRIDGE_CONTRACT_VERSION = 2)
+contractVersion: 2                 # Current v1.6.0 contract (<= SUPPORTED_CARTRIDGE_CONTRACT_VERSION = 2)
 name: "HVPgg Official Recipe Cartridge"
 description: "Human-readable description"
 buildDate: "2026-12-15"
 ```
 
-> **Contract Version (`1` vs `2`)**: Keep `contractVersion: 1` if your cartridge only uses text templates/static overrides so it stays compatible with v1.5.0+ wizard deployments. Set `contractVersion: 2` whenever your cartridge embeds binary `.rpm`/`.tgz` assets, relies on restrictive POSIX modes (`600`/`400`), uses dynamic/`null` `definitionOverrides`, or provides a templated `files/definition.yaml`—this prevents v1.5.0 instances from silently mis-rendering those features.
+> **Contract Version (`1` vs `2`)**: `contractVersion: 2` is the current v1.6.0 baseline (supporting binary `.rpm`/`.tgz` assets, restrictive POSIX modes `600`/`400`, dynamic/`null` `definitionOverrides`, and templated `files/definition.yaml`). Legacy `contractVersion: 1` cartridges remain backward-compatible and continue to load cleanly.
 
 ### `defaults` Section (Non-UI Implementation Settings)
 
