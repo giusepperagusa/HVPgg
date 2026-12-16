@@ -1,7 +1,7 @@
 {
-  "cartridgeVersion": "1.6.0",
+  "cartridgeVersion": "1.6.1",
   "contractVersion": 2,
-  "sha256": "09f33da5bb7e188519efcf81e5ea0e1e022d891fefd6571134ab33b0cbce4929",
+  "sha256": "be2856612adb184c1ea6d78ec1f287320264a65c15bcef46bb027e443f7aa1c9",
   "buildDate": "2026-12-15",
   "releaseNotes": "Decoupled SUSE Edge EIB, Kiwi, NMState, Zypper repo, and build.sh implementation cartridge."
 }

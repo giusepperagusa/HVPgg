@@ -41,11 +41,14 @@ All project background, layer specifications, component baselines, workflows, an
 - Generated `build.sh` scripts MUST verify base ISO files strictly with `sha256sum --check --status` and abort on any mismatch.
 - Security scope, latest-only support boundaries, and private vulnerability reporting rules are governed by [`docs/SECURITY.md`](./docs/SECURITY.md).
 
-### Directive 4: Mandatory Version Bump & Dual Changelog Sync
-- **Every** code or documentation release change MUST increment the SemVer version in `package.json`, `public/version.json`, and `src/config/eibDefaults.ts` (`APP_METADATA.version`), AND append matching entries to:
+### Directive 4: Mandatory Version Bump, Contract Versioning & Dual Changelog Sync
+- **Mandatory App Version Bump (`package.json`, `public/version.json`, `src/config/eibDefaults.ts`)**: **Every** code, cartridge, or documentation change intended for release MUST increment the SemVer version in `package.json`, `public/version.json`, and `src/config/eibDefaults.ts` (`APP_METADATA.version`), AND append matching entries to:
   1. [`CHANGELOG.md`](./CHANGELOG.md) (source repository changelog)
   2. `AboutModal.tsx` (in-app *Full Changelog* tab)
   3. `generateChangelogMarkdown()` in `src/utils/eibGenerator.ts` (exported ZIP bundle changelog)
+  > **CI/CD Release Constraint**: `.github/workflows/release.yml` extracts the release tag (`v${VERSION}`), build archives, and release notes directly from `package.json` and `CHANGELOG.md`. Failing to bump `package.json` and add a matching `## [x.y.z]` section in `CHANGELOG.md` inhibits GitHub release building and publishing.
+- **Cartridge Version (`cartridge/cartridge.yaml` → `cartridgeVersion`)**: Increment `cartridgeVersion` whenever files, defaults, templates, or manifest rules under `cartridge/` change so Option A same-origin sync (`./cartridge/version.json`) detects and refreshes cached browser cartridges.
+- **Contract Version (`SUPPORTED_CARTRIDGE_CONTRACT_VERSION` & `contractVersion`)**: Bump `SUPPORTED_CARTRIDGE_CONTRACT_VERSION` in `src/types/cartridge.ts` (and `contractVersion` in `cartridge/cartridge.yaml` when used) **only** when the app-to-cartridge contract gains breaking or newly required capabilities (such as new `EIBConfigState` context inputs, binary pass-through, exact POSIX modes, or templated `definition.yaml` support in v2) that older app versions cannot interpret safely. Older `contractVersion <= SUPPORTED_CARTRIDGE_CONTRACT_VERSION` cartridges remain backward-compatible, while newer contract cartridges cleanly prompt older app instances to upgrade first.
 
 ### Directive 5: AGPL-3.0-only Licensing Enforcement
 - Every source file MUST carry the `@license SPDX-License-Identifier: AGPL-3.0-only` header.
@@ -91,7 +94,7 @@ All project background, layer specifications, component baselines, workflows, an
 Before finalizing any change or PR:
 - [ ] **Check Architecture Rules**: Does the change obey Directives 1–12 and avoid hardcoding Layer 3–6 apps?
 - [ ] **Sync Documentation**: Were relevant files under `docs/` updated alongside [`package.json`](./package.json) and [`AboutModal.tsx`](./src/components/AboutModal.tsx) if dependencies, components, layers, or layout changed?
-- [ ] **Bump Version & Changelogs**: Did you increment version in `package.json`, `public/version.json`, and `src/config/eibDefaults.ts`, and update `CHANGELOG.md`, `AboutModal.tsx`, and `generateChangelogMarkdown()`?
+- [ ] **Bump Version & Changelogs**: Did you increment the app SemVer in `package.json`, `public/version.json`, and `src/config/eibDefaults.ts`, bump `cartridgeVersion` (if `cartridge/` changed) and `contractVersion` (only if cartridge-to-app contract capabilities changed), and update `CHANGELOG.md`, `AboutModal.tsx`, and `generateChangelogMarkdown()`?
 - [ ] **Verify Subpath & Accessibility**: Are assets `./`-relative, modals bound to `useModalDismiss`, and keyboard focus states intact?
 - [ ] **Verify Licenses**: Does every new source file start with `@license SPDX-License-Identifier: AGPL-3.0-only`?
 - [ ] **Run Automated Checks**: Do `npm run lint` (`tsc --noEmit`), `npm test`, and `npm run build` all pass with zero errors?

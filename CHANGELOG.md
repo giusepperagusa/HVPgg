@@ -5,6 +5,12 @@ All notable changes to HVPgg Wizard and the HVPgg (Hardware to Value Project "gr
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.1] - 2026-12-15
+### Changed & Documented
+- **Built-in Contract Alignment & Modal Clarity (`AdvancedStackModal`)**: Upgraded `cartridge/cartridge.yaml` to `contractVersion: 2` (matching `SUPPORTED_CARTRIDGE_CONTRACT_VERSION = 2`) and updated `AdvancedStackModal` to display the loaded cartridge contract alongside the app's maximum supported contract (`(max v2)` when loading legacy `v1` cartridges) and full capability summary.
+- **Packager Timestamps & Cartridge Docs (`scripts/pack-cartridge.ts`, `docs/CARTRIDGE.md`)**: Aligned reproducible ZIP timestamps (`2026-12-15`) and updated `docs/CARTRIDGE.md` schema examples to reflect the `contractVersion: 2` baseline with `v1` backward compatibility.
+- **Version & Contract Governance (`AGENTS.md` Directive 4)**: Clarified distinct bump triggers for app SemVer (mandatory for GitHub Release CI/CD tagging in `.github/workflows/release.yml`), `cartridgeVersion` (Option A sync), and `contractVersion` (only when engine-to-cartridge capabilities change).
+
 ## [1.6.0] - 2026-12-15
 ### Added & Enhanced
 - **Recipe Cartridge Contract v2 (`SUPPORTED_CARTRIDGE_CONTRACT_VERSION = 2`)**: Expanded `.zip` cartridge engine to support native binary assets (`.rpm`, `.tgz`, `.tar.gz`, tarballs), exact UNIX POSIX permissions (`755`, `600`, `400`) across packaging and export (`platform: 'UNIX'`), and Step 05 binary preview metadata (`TabExport.tsx`).

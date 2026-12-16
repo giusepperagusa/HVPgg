@@ -609,14 +609,44 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
           {/* TAB 3: FULL CHANGELOG */}
           {activeTab === 'changelog' && (
             <div className="space-y-6">
-              {/* Release 1.6.0 */}
+              {/* Release 1.6.1 */}
               <div className="p-4 rounded-xl bg-slate-850 border border-emerald-500/50 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-base text-white">v1.6.0</span>
+                    <span className="font-mono font-bold text-base text-white">v1.6.1</span>
                     <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-950 text-emerald-400 border border-emerald-700">
                       Latest Release
                     </span>
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                      Contract v2 Alignment &amp; Governance
+                    </span>
+                  </div>
+                  <span className="text-xs text-slate-500 font-mono">2026-12-15</span>
+                </div>
+
+                <div className="space-y-2 text-xs">
+                  <h5 className="font-bold text-slate-200 uppercase tracking-wider text-[11px]">
+                    Cartridge Contract v2 UI Sync &amp; Versioning Rules
+                  </h5>
+                  <ul className="list-disc list-inside space-y-1 text-slate-300">
+                    <li>
+                      <strong>Built-in Contract Alignment:</strong> Upgraded <code className="font-mono text-cyan-300">cartridge/cartridge.yaml</code> to <code className="font-mono text-cyan-300">contractVersion: 2</code> and updated <code className="font-mono text-cyan-300">AdvancedStackModal</code> to display contract <code className="font-mono text-cyan-300">v2</code> (plus max supported contract for legacy <code className="font-mono text-cyan-300">v1</code> overrides).
+                    </li>
+                    <li>
+                      <strong>Docs &amp; Packager Sync:</strong> Aligned <code className="font-mono text-cyan-300">scripts/pack-cartridge.ts</code> reproducible timestamps and <code className="font-mono text-cyan-300">docs/CARTRIDGE.md</code> contract examples.
+                    </li>
+                    <li>
+                      <strong>Release &amp; Contract Governance:</strong> Clarified app SemVer (required for GitHub Release publishing) vs. <code className="font-mono text-cyan-300">cartridgeVersion</code> vs. <code className="font-mono text-cyan-300">contractVersion</code> bump triggers in <code className="font-mono text-cyan-300">AGENTS.md</code>.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Release 1.6.0 */}
+              <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono font-bold text-base text-white">v1.6.0</span>
                     <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                       Cartridge Contract v2 &amp; Full-Control Recipes
                     </span>

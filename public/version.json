@@ -1,7 +1,7 @@
 {
-  "version": "1.6.0",
+  "version": "1.6.1",
   "name": "HVPgg Wizard (Hardware to Value Project \"green generation\")",
   "shortName": "HVPgg Wizard",
-  "buildTime": "2026-12-15T17:45:00Z",
-  "releaseNotes": "Upgraded Recipe Cartridge contract to v2 with binary asset pass-through (.rpm/.tgz), exact UNIX POSIX permissions (755/600/400), dual templated/full-control definition.yaml & dynamic definitionOverrides support, .raw image detection, and expanded SUSE Edge/KIWI authoring documentation."
+  "buildTime": "2026-12-15T18:00:00Z",
+  "releaseNotes": "Aligned built-in cartridge contractVersion to v2 across cartridge.yaml and AdvancedStackModal, updated cartridge build timestamps and docs/CARTRIDGE.md examples, and clarified app vs. cartridge vs. contract version bumping rules in AGENTS.md."
 }

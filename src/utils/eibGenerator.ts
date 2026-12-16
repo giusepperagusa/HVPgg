@@ -128,6 +128,11 @@ export function generateChangelogMarkdown(): string {
 
 All notable changes to HVPgg Wizard and the HVPgg (Hardware to Value Project "green generation") infrastructure platform are documented here.
 
+## [1.6.1] - 2026-12-15
+### Changed & Documented
+- **Built-in Contract Alignment & Modal Clarity**: Upgraded \`cartridge/cartridge.yaml\` to \`contractVersion: 2\`, updated \`AdvancedStackModal\` to display active and maximum supported contract versions (\`v2\`), and aligned \`scripts/pack-cartridge.ts\` timestamps and \`docs/CARTRIDGE.md\` examples.
+- **Version & Contract Governance (\`AGENTS.md\`)**: Clarified app SemVer (required by GitHub Release CI/CD publishing) vs. \`cartridgeVersion\` vs. \`contractVersion\` bump rules.
+
 ## [1.6.0] - 2026-12-15
 ### Added & Enhanced
 - **Recipe Cartridge Contract v2**: Added native binary asset pass-through (\`.rpm\`, \`.tgz\`, tarballs), exact UNIX POSIX permissions (\`755\`, \`600\`, \`400\`) preserved via ZIP UNIX attributes, and Step 05 binary preview handling.

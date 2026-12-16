@@ -10,7 +10,7 @@ import type { LoadedCartridge } from '../types/cartridge';
 
 const BUILTIN_CARTRIDGE_DATA = {
   "manifest": {
-    "cartridgeVersion": "1.6.0",
+    "cartridgeVersion": "1.6.1",
     "contractVersion": 2,
     "name": "HVPgg Official Recipe Cartridge",
     "description": "Decoupled SUSE Edge EIB, Kiwi, NMState, Zypper repo, and build.sh implementation cartridge.",
@@ -212,7 +212,7 @@ const BUILTIN_CARTRIDGE_DATA = {
       "content": "# ============================================================================== #\n# NMState Node Network Specification: {{@ item.hostname }} ({{@ item.role | upper }}) #\n# Reference: https://nmstate.io/                                                  #\n# ============================================================================== #\n\ninterfaces:\n  - name: {{@ item.interfaceName | yamlScalar }}\n    type: ethernet\n    state: up\n    mac-address: {{@ item.macAddress | yamlScalar }}\n    ipv4:\n      enabled: true\n      dhcp: false\n      address:\n        - ip: {{@ item.ipAddress }}\n          prefix-length: {{@ item.cidr }}\nroutes:\n  config:\n    - destination: 0.0.0.0/0\n      next-hop-address: {{@ item.gateway }}\n      next-hop-interface: {{@ item.interfaceName | yamlScalar }}\ndns-resolver:\n  config:\n    server:\n{{@each item.dnsServers as dns}}\n      - {{@ dns | yamlScalar }}\n{{@/each}}\n"
     }
   },
-  "sha256": "09f33da5bb7e188519efcf81e5ea0e1e022d891fefd6571134ab33b0cbce4929"
+  "sha256": "be2856612adb184c1ea6d78ec1f287320264a65c15bcef46bb027e443f7aa1c9"
 } as const;
 
 export function getBuiltinCartridgeSeed(): LoadedCartridge {

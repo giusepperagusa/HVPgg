@@ -1,4 +1,4 @@
-cartridgeVersion: "1.6.0"
+cartridgeVersion: "1.6.1"
 contractVersion: 2
 name: "HVPgg Official Recipe Cartridge"
 description: "Decoupled SUSE Edge EIB, Kiwi, NMState, Zypper repo, and build.sh implementation cartridge."

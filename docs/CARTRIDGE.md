@@ -127,14 +127,14 @@ files:
 ### Top-Level Fields
 
 ```yaml
-cartridgeVersion: "1.6.0"          # SemVer string compared during updates
-contractVersion: 2                 # Current v1.6.0 contract (<= SUPPORTED_CARTRIDGE_CONTRACT_VERSION = 2)
+cartridgeVersion: "1.6.1"          # SemVer string compared during updates
+contractVersion: 2                 # Current v1.6.1 contract (<= SUPPORTED_CARTRIDGE_CONTRACT_VERSION = 2)
 name: "HVPgg Official Recipe Cartridge"
 description: "Human-readable description"
 buildDate: "2026-12-15"
 ```
 
-> **Contract Version (`1` vs `2`)**: `contractVersion: 2` is the current v1.6.0 baseline (supporting binary `.rpm`/`.tgz` assets, restrictive POSIX modes `600`/`400`, dynamic/`null` `definitionOverrides`, and templated `files/definition.yaml`). Legacy `contractVersion: 1` cartridges remain backward-compatible and continue to load cleanly.
+> **Contract Version (`1` vs `2`)**: `contractVersion: 2` is the current v1.6.x baseline (supporting binary `.rpm`/`.tgz` assets, restrictive POSIX modes `600`/`400`, dynamic/`null` `definitionOverrides`, and templated `files/definition.yaml`). Legacy `contractVersion: 1` cartridges remain backward-compatible and continue to load cleanly.
 
 ### `defaults` Section (Non-UI Implementation Settings)
 
@@ -242,7 +242,7 @@ The built-in engine (`src/utils/cartridgeTemplate.ts`) uses **`{{@ ... }}`** del
 | `activeNodes` | `[{ id: 'node1', hostname: ..., ... }]` | Enabled nodes enriched with `id` (`node1`/`node2`/`node3`) and `roleLabel`. |
 | `proxyHttpUrl`, `proxyHttpsUrl`, `proxyEnvContainer`, `curlProxyFlag` | `"-e HTTP_PROXY=..."` | Pre-escaped proxy URLs and CLI flags when proxy is enabled. |
 | `repos.*` | `repos.openSuseLeapOss`, `repos.sleMicroPool` | Rendered Zypper repository & GPG key URLs. |
-| `appVersion` / `cartridgeVersion` | `"1.6.0"` | App SemVer and active cartridge SemVer. |
+| `appVersion` / `cartridgeVersion` | `"1.6.1"` | App SemVer and active cartridge SemVer. |
 
 ### Filters (`|`)
 
