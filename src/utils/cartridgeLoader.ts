@@ -30,6 +30,8 @@ export interface WorkspaceFilePreview {
   type: 'file' | 'directory';
   size?: number;
   content?: string;
+  isBinary?: boolean;
+  binaryBytes?: Uint8Array;
   description: string;
   unixPermissions?: string;
 }
@@ -85,14 +87,92 @@ export async function computeSha256Hex(bytes: Uint8Array): Promise<string> {
     .join('');
 }
 
+const KNOWN_BINARY_EXTENSIONS = [
+  '.rpm',
+  '.tgz',
+  '.tar.gz',
+  '.gz',
+  '.bz2',
+  '.xz',
+  '.zst',
+  '.zip',
+  '.iso',
+  '.raw',
+  '.img',
+  '.qcow2',
+  '.bin',
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.webp',
+  '.wasm',
+  '.der',
+  '.p12',
+  '.pfx',
+];
+
+function hasKnownBinaryExtension(filePath: string): boolean {
+  const lower = filePath.toLowerCase();
+  return KNOWN_BINARY_EXTENSIONS.some((ext) => lower.endsWith(ext));
+}
+
+function decodeEntryBytes(
+  rawBytes: Uint8Array,
+  filePath: string
+): { isBinary: boolean; content: string; binaryBytes?: Uint8Array } {
+  if (hasKnownBinaryExtension(filePath)) {
+    return { isBinary: true, content: '', binaryBytes: rawBytes };
+  }
+  for (let i = 0; i < rawBytes.length; i++) {
+    if (rawBytes[i] === 0) {
+      return { isBinary: true, content: '', binaryBytes: rawBytes };
+    }
+  }
+  try {
+    const decoder = new TextDecoder('utf-8', { fatal: true });
+    const text = decoder.decode(rawBytes);
+    return { isBinary: false, content: text };
+  } catch {
+    return { isBinary: true, content: '', binaryBytes: rawBytes };
+  }
+}
+
+export function decodeBase64ToBytes(b64: string): Uint8Array {
+  if (typeof Buffer !== 'undefined') {
+    return new Uint8Array(Buffer.from(b64, 'base64'));
+  }
+  const binaryStr = atob(b64);
+  const bytes = new Uint8Array(binaryStr.length);
+  for (let i = 0; i < binaryStr.length; i++) {
+    bytes[i] = binaryStr.charCodeAt(i);
+  }
+  return bytes;
+}
+
+export function getEntryBinaryBytes(entry: CartridgeBinaryEntry): Uint8Array | undefined {
+  if (entry.binaryBytes) return entry.binaryBytes;
+  if (entry.binaryBase64) return decodeBase64ToBytes(entry.binaryBase64);
+  return undefined;
+}
+
 function normalizeZipEntryPermissions(unixPerms: number | string | null | undefined): string | undefined {
   if (typeof unixPerms === 'number') {
     const mode = unixPerms & 0o777;
-    if ((mode & 0o111) !== 0) return '755';
+    if (mode === 0) return undefined;
+    // Omit standard default rw-r--r-- / rw-rw-r--; preserve executable and restrictive (600, 400, 755, etc.)
+    if (mode !== 0o644 && mode !== 0o664) {
+      return mode.toString(8).padStart(3, '0');
+    }
     return undefined;
   }
-  if (typeof unixPerms === 'string' && /755|750|700|775|777/.test(unixPerms)) {
-    return '755';
+  if (typeof unixPerms === 'string') {
+    const cleaned = unixPerms.trim().replace(/^0o?/i, '');
+    if (/^[0-7]{3,4}$/.test(cleaned)) {
+      const mode = parseInt(cleaned, 8) & 0o777;
+      if (mode !== 0 && mode !== 0o644 && mode !== 0o664) {
+        return mode.toString(8).padStart(3, '0');
+      }
+    }
   }
   return undefined;
 }
@@ -171,18 +251,27 @@ export async function parseCartridgeZip(
 
     const entry = zip.file(fullPath);
     if (!entry) continue;
-    const content = await entry.async('string');
     const unixPermissions = normalizeZipEntryPermissions(entry.unixPermissions);
 
-    if (rel.startsWith('files/')) {
-      const subPath = rel.slice('files/'.length);
-      if (subPath) {
-        files[subPath] = unixPermissions ? { content, unixPermissions } : { content };
-      }
-    } else if (rel.startsWith('fragments/')) {
+    if (rel.startsWith('fragments/')) {
+      const content = await entry.async('string');
       fragments[rel] = content;
-    } else if (rel.startsWith('templates/')) {
-      templates[rel] = unixPermissions ? { content, unixPermissions } : { content };
+    } else if (rel.startsWith('files/') || rel.startsWith('templates/')) {
+      const rawBytes = await entry.async('uint8array');
+      const decoded = decodeEntryBytes(rawBytes, rel);
+      const record: CartridgeBinaryEntry = {
+        content: decoded.content,
+        ...(decoded.isBinary ? { isBinary: true, binaryBytes: decoded.binaryBytes } : {}),
+        ...(unixPermissions ? { unixPermissions } : {}),
+      };
+      if (rel.startsWith('files/')) {
+        const subPath = rel.slice('files/'.length);
+        if (subPath) {
+          files[subPath] = record;
+        }
+      } else {
+        templates[rel] = record;
+      }
     }
   }
 
@@ -210,21 +299,25 @@ export async function serializeCartridgeToZipBytes(cartridge: LoadedCartridge): 
   zip.file('cartridge.yaml', yaml.dump(cartridge.manifest, { indent: 2, lineWidth: 120, noRefs: true }));
 
   for (const [relPath, entry] of Object.entries(cartridge.files)) {
-    zip.file(`files/${relPath}`, entry.content, {
-      unixPermissions: entry.unixPermissions || (relPath.endsWith('.sh') ? '755' : undefined),
+    const perms = entry.unixPermissions || (relPath.endsWith('.sh') ? '755' : undefined);
+    const bin = entry.isBinary ? getEntryBinaryBytes(entry) : undefined;
+    zip.file(`files/${relPath}`, bin ?? entry.content, {
+      unixPermissions: perms,
     });
   }
   for (const [fragPath, content] of Object.entries(cartridge.fragments)) {
     zip.file(fragPath, content);
   }
   for (const [tmplPath, entry] of Object.entries(cartridge.templates)) {
-    zip.file(tmplPath, entry.content, {
+    const bin = entry.isBinary ? getEntryBinaryBytes(entry) : undefined;
+    zip.file(tmplPath, bin ?? entry.content, {
       unixPermissions: entry.unixPermissions,
     });
   }
 
   return zip.generateAsync({
     type: 'uint8array',
+    platform: 'UNIX',
     compression: 'DEFLATE',
     compressionOptions: { level: 9 },
   });
@@ -244,6 +337,11 @@ function deepMergeObjects(
 ): Record<string, unknown> {
   const result: Record<string, unknown> = { ...base };
   for (const [key, patchVal] of Object.entries(patch)) {
+    // Explicit null in definitionOverrides removes a generated key (e.g. kubernetes: null)
+    if (patchVal === null) {
+      delete result[key];
+      continue;
+    }
     const baseVal = result[key];
     if (isPlainObject(baseVal) && isPlainObject(patchVal)) {
       result[key] = deepMergeObjects(baseVal, patchVal);
@@ -252,6 +350,28 @@ function deepMergeObjects(
     }
   }
   return result;
+}
+
+function renderOverrideStrings(
+  val: unknown,
+  ctx: TemplateScope,
+  fragments: Record<string, string>
+): unknown {
+  if (typeof val === 'string') {
+    if (!val.includes('{{@')) return val;
+    return renderCartridgeTemplate(val, ctx, { fragments });
+  }
+  if (Array.isArray(val)) {
+    return val.map((item) => renderOverrideStrings(item, ctx, fragments));
+  }
+  if (isPlainObject(val)) {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(val)) {
+      out[k] = renderOverrideStrings(v, ctx, fragments);
+    }
+    return out;
+  }
+  return val;
 }
 
 export function buildCartridgeContext(
@@ -268,7 +388,7 @@ export function buildCartridgeContext(
   const regCode = config.scc.regCode;
 
   const baseImageName = defaults.baseImageFilenames[config.environmentMode];
-  const repoBundleFilename = defaults.repoBundleFilenames[config.environmentMode];
+  const repoBundleFilename = defaults.repoBundleFilenames?.[config.environmentMode] || '';
   const effectiveTargetDisk =
     config.targetDisk === 'custom' ? config.customTargetDisk : config.targetDisk;
 
@@ -373,7 +493,9 @@ export function buildCartridgeContext(
     proxyEnvContainer,
     curlProxyFlag,
     sccLoginEmail: config.scc.email || 'edge-ops@suse.com',
-    activeKiwiPackages: isFree ? defaults.kiwiPackages.free : defaults.kiwiPackages.commercial,
+    activeKiwiPackages: isFree
+      ? defaults.kiwiPackages?.free || []
+      : defaults.kiwiPackages?.commercial || [],
     repos,
     activeNodes,
   };
@@ -384,6 +506,56 @@ export function renderDefinitionYamlWithCartridge(
   cartridge: LoadedCartridge = activeCartridge
 ): string {
   const ctx = buildCartridgeContext(config, cartridge);
+
+  // Check if cartridge defines a templated / static custom definition.yaml
+  const defRule = (cartridge.manifest.files || []).find(
+    (r) => (r.output || r.source) === 'definition.yaml' || r.mode === 'definition-yaml'
+  );
+  const explicitTemplateRule =
+    defRule &&
+    defRule.mode !== 'definition-yaml' &&
+    (!defRule.when || evaluateCondition(defRule.when, ctx));
+  const autoTemplatePath =
+    !defRule &&
+    (cartridge.files['definition.yaml.tmpl']
+      ? 'definition.yaml.tmpl'
+      : cartridge.files['definition.yaml']
+        ? 'definition.yaml'
+        : undefined);
+
+  if (explicitTemplateRule || autoTemplatePath) {
+    const sourcePath = explicitTemplateRule ? defRule.source : (autoTemplatePath as string);
+    const entry =
+      cartridge.files[sourcePath] ??
+      cartridge.templates[sourcePath] ??
+      cartridge.templates[`templates/${sourcePath}`];
+    if (!entry) {
+      throw new Error(`Missing custom definition.yaml source: "${sourcePath}"`);
+    }
+    if (entry.isBinary) {
+      throw new Error(`Custom definition.yaml source "${sourcePath}" cannot be binary.`);
+    }
+    const shouldTemplate =
+      explicitTemplateRule
+        ? defRule.mode === 'template' || defRule.source.endsWith('.tmpl')
+        : sourcePath.endsWith('.tmpl');
+    const rendered = shouldTemplate
+      ? renderCartridgeTemplate(entry.content, ctx, { fragments: cartridge.fragments })
+      : entry.content;
+
+    try {
+      const parsedYaml = yaml.load(rendered);
+      if (!parsedYaml || typeof parsedYaml !== 'object') {
+        throw new Error('Rendered definition.yaml must parse to a YAML mapping.');
+      }
+    } catch (err) {
+      throw new Error(
+        `Invalid YAML in custom definition.yaml (${sourcePath}): ${err instanceof Error ? err.message : String(err)}`
+      );
+    }
+    return rendered;
+  }
+
   const defaults = cartridge.manifest.defaults;
   const isFree = config.environmentMode === 'free';
   const activeNodes = ctx.activeNodes as EnrichedActiveNode[];
@@ -397,7 +569,7 @@ export function renderDefinitionYamlWithCartridge(
       arch: config.targetArch,
     },
     operatingSystem: {
-      kernelArgs: [...defaults.kernelArgs],
+      kernelArgs: [...(defaults.kernelArgs || [])],
       installer: {
         targetDevice: ctx.effectiveTargetDisk,
         unattended: true,
@@ -410,11 +582,11 @@ export function renderDefinitionYamlWithCartridge(
         },
       ],
       systemd: {
-        units: defaults.systemdUnits.map((u) => ({ ...u })),
+        units: (defaults.systemdUnits || []).map((u) => ({ ...u })),
       },
       packages: {
         noGPGCheck: false,
-        packageList: [...defaults.osPackages],
+        packageList: [...(defaults.osPackages || [])],
       },
     },
     kubernetes: {
@@ -464,7 +636,12 @@ export function renderDefinitionYamlWithCartridge(
   }
 
   if (cartridge.manifest.definitionOverrides) {
-    definitionObj = deepMergeObjects(definitionObj, cartridge.manifest.definitionOverrides);
+    const renderedPatch = renderOverrideStrings(
+      cartridge.manifest.definitionOverrides,
+      ctx,
+      cartridge.fragments
+    ) as Record<string, unknown>;
+    definitionObj = deepMergeObjects(definitionObj, renderedPatch);
   }
 
   return [
@@ -498,6 +675,9 @@ export function renderCartridgeFile(
 
   if (!entry) {
     throw new Error(`Missing cartridge file or template: "${sourcePath}"`);
+  }
+  if (entry.isBinary) {
+    throw new Error(`Cannot render binary cartridge asset as text template: "${sourcePath}"`);
   }
 
   return renderCartridgeTemplate(entry.content, ctx, {
@@ -584,7 +764,8 @@ export function buildWorkspaceTreeWithCartridge(
           type: 'file',
           content,
           description: desc,
-          unixPermissions: rule.unixPermissions || templateEntry.unixPermissions,
+          unixPermissions:
+            normalizeZipEntryPermissions(rule.unixPermissions) || templateEntry.unixPermissions,
         });
       }
       continue;
@@ -614,11 +795,47 @@ export function buildWorkspaceTreeWithCartridge(
     }
 
     const shouldTemplate = rule.mode === 'template' || rule.source.endsWith('.tmpl');
+    if (fileEntry.isBinary) {
+      if (shouldTemplate) {
+        throw new Error(
+          `Cannot apply template rendering to binary file "${rule.source}". Use mode: "static" or omit mode.`
+        );
+      }
+      const binBytes = getEntryBinaryBytes(fileEntry);
+      const description = rule.description
+        ? renderCartridgeTemplate(rule.description, ctx, { fragments: cartridge.fragments })
+        : `Cartridge binary asset (${outPath})`;
+      tree.push({
+        path: outPath,
+        type: 'file',
+        isBinary: true,
+        binaryBytes: binBytes,
+        size: binBytes?.byteLength ?? 0,
+        description,
+        unixPermissions:
+          normalizeZipEntryPermissions(rule.unixPermissions) || fileEntry.unixPermissions,
+      });
+      continue;
+    }
+
     const content = shouldTemplate
       ? renderCartridgeTemplate(fileEntry.content, ctx, {
           fragments: cartridge.fragments,
         })
       : fileEntry.content;
+
+    if (outPath === 'definition.yaml' && shouldTemplate) {
+      try {
+        const parsedYaml = yaml.load(content);
+        if (!parsedYaml || typeof parsedYaml !== 'object') {
+          throw new Error('Rendered definition.yaml must parse to a YAML mapping.');
+        }
+      } catch (err) {
+        throw new Error(
+          `Invalid YAML in custom definition.yaml (${rule.source}): ${err instanceof Error ? err.message : String(err)}`
+        );
+      }
+    }
 
     const description = rule.description
       ? renderCartridgeTemplate(rule.description, ctx, { fragments: cartridge.fragments })
@@ -629,17 +846,35 @@ export function buildWorkspaceTreeWithCartridge(
       type: 'file',
       content,
       description,
-      unixPermissions: rule.unixPermissions || fileEntry.unixPermissions,
+      unixPermissions:
+        normalizeZipEntryPermissions(rule.unixPermissions) ||
+        fileEntry.unixPermissions ||
+        (outPath.endsWith('.sh') ? '755' : undefined),
     });
   }
 
-  // Sweep any extra static/templated files under cartridge/files/ not explicitly covered by a rule
+  // Sweep any extra static/templated/binary files under cartridge/files/ not explicitly covered by a rule
   const remainingPaths = Object.keys(cartridge.files)
     .filter((p) => !consumedFileSources.has(p))
     .sort((a, b) => a.localeCompare(b));
 
   for (const relPath of remainingPaths) {
     const entry = cartridge.files[relPath];
+    if (entry.isBinary) {
+      ensureDirectories(relPath);
+      const binBytes = getEntryBinaryBytes(entry);
+      tree.push({
+        path: relPath,
+        type: 'file',
+        isBinary: true,
+        binaryBytes: binBytes,
+        size: binBytes?.byteLength ?? 0,
+        description: `Custom binary cartridge asset (${relPath})`,
+        unixPermissions: entry.unixPermissions,
+      });
+      continue;
+    }
+
     const isTmpl = relPath.endsWith('.tmpl');
     const outPath = isTmpl ? relPath.slice(0, -'.tmpl'.length) : relPath;
     ensureDirectories(outPath);
@@ -647,6 +882,19 @@ export function buildWorkspaceTreeWithCartridge(
     const content = isTmpl
       ? renderCartridgeTemplate(entry.content, ctx, { fragments: cartridge.fragments })
       : entry.content;
+
+    if (outPath === 'definition.yaml' && isTmpl) {
+      try {
+        const parsedYaml = yaml.load(content);
+        if (!parsedYaml || typeof parsedYaml !== 'object') {
+          throw new Error('Rendered definition.yaml must parse to a YAML mapping.');
+        }
+      } catch (err) {
+        throw new Error(
+          `Invalid YAML in custom definition.yaml (${relPath}): ${err instanceof Error ? err.message : String(err)}`
+        );
+      }
+    }
 
     tree.push({
       path: outPath,

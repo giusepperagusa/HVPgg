@@ -128,6 +128,12 @@ export function generateChangelogMarkdown(): string {
 
 All notable changes to HVPgg Wizard and the HVPgg (Hardware to Value Project "green generation") infrastructure platform are documented here.
 
+## [1.6.0] - 2026-12-15
+### Added & Enhanced
+- **Recipe Cartridge Contract v2**: Added native binary asset pass-through (\`.rpm\`, \`.tgz\`, tarballs), exact UNIX POSIX permissions (\`755\`, \`600\`, \`400\`) preserved via ZIP UNIX attributes, and Step 05 binary preview handling.
+- **Full-Control \`definition.yaml\` & Dynamic \`definitionOverrides\`**: Added \`mode: "template"\` support for custom \`definition.yaml\` templates with \`yaml.load()\` validation, \`{{@ ... }}\` interpolation in \`definitionOverrides\`, explicit \`null\` key deletion, and \`.raw\` output detection in \`build.sh\`.
+- **Official SUSE/KIWI Cartridge Documentation**: Expanded \`docs/CARTRIDGE.md\` with upstream SUSE Edge, EIB, KIWI NG, and NMState links, full subfolder conventions, \`when\` gating, and extreme customization caveats.
+
 ## [1.5.0] - 2026-12-14
 ### Added & Architected
 - **Universal ZIP Recipe Cartridge Architecture**: Decoupled low-level OS, EIB, Kiwi, NMState, Zypper repo, and \`build.sh\` templates into a standardized \`hvpgg-cartridge.zip\` bundle (\`cartridge/\` tree with \`cartridge.yaml\`, \`files/\`, \`fragments/\`, \`templates/\`).

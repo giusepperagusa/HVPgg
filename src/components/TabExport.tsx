@@ -254,9 +254,9 @@ export const TabExport: React.FC<TabExportProps> = ({ config }) => {
                     <span className="truncate">{file.path}</span>
                   </div>
 
-                  {file.path === 'build.sh' && (
+                  {(file.unixPermissions || file.path === 'build.sh') && (
                     <span className="text-[10px] px-1 py-0.2 rounded bg-cyan-950 text-cyan-300 border border-cyan-800/50">
-                      755
+                      {file.unixPermissions || '755'}
                     </span>
                   )}
                 </button>
@@ -277,28 +277,32 @@ export const TabExport: React.FC<TabExportProps> = ({ config }) => {
               </span>
             </div>
 
-            <button
-              type="button"
-              onClick={handleCopyCurrentFile}
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700 transition"
-            >
-              {copiedFile ? (
-                <>
-                  <Check className="w-3 h-3 text-emerald-400" />
-                  <span>Copied!</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3 h-3" />
-                  <span>Copy Code</span>
-                </>
-              )}
-            </button>
+            {!selectedFile.isBinary && selectedFile.content && (
+              <button
+                type="button"
+                onClick={handleCopyCurrentFile}
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700 transition"
+              >
+                {copiedFile ? (
+                  <>
+                    <Check className="w-3 h-3 text-emerald-400" />
+                    <span>Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3 h-3" />
+                    <span>Copy Code</span>
+                  </>
+                )}
+              </button>
+            )}
           </div>
 
           <div className="p-4 max-h-[500px] overflow-auto bg-slate-950 font-mono text-xs text-slate-300 leading-relaxed">
             <pre className="whitespace-pre-wrap selection:bg-emerald-500 selection:text-white">
-              {selectedFile.content || '# Directory entry'}
+              {selectedFile.isBinary
+                ? `# Binary asset (${(selectedFile.size ?? 0).toLocaleString()} bytes)${selectedFile.unixPermissions ? ` • mode ${selectedFile.unixPermissions}` : ''}\n# Included byte-for-byte in the exported workspace ZIP archive.`
+                : selectedFile.content || '# Directory entry'}
             </pre>
           </div>
         </div>

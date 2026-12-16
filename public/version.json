@@ -1,7 +1,7 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "name": "HVPgg Wizard (Hardware to Value Project \"green generation\")",
   "shortName": "HVPgg Wizard",
-  "buildTime": "2026-12-14T20:25:00Z",
-  "releaseNotes": "Added decoupled universal .zip Recipe Cartridge architecture with CSP-safe {{@ ... }} templating, branching, fragment includes, IndexedDB same-origin sync, AdvancedStackModal local cartridge override, and docs/CARTRIDGE.md."
+  "buildTime": "2026-12-15T17:45:00Z",
+  "releaseNotes": "Upgraded Recipe Cartridge contract to v2 with binary asset pass-through (.rpm/.tgz), exact UNIX POSIX permissions (755/600/400), dual templated/full-control definition.yaml & dynamic definitionOverrides support, .raw image detection, and expanded SUSE Edge/KIWI authoring documentation."
 }

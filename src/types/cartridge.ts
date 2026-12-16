@@ -8,7 +8,7 @@
 
 import { EnvironmentMode } from './eib';
 
-export const SUPPORTED_CARTRIDGE_CONTRACT_VERSION = 1;
+export const SUPPORTED_CARTRIDGE_CONTRACT_VERSION = 2;
 
 export interface CartridgeSystemdUnit {
   name: string;
@@ -64,7 +64,7 @@ export interface CartridgeFileRule {
   forEach?: string;
   /** Optional human-readable description shown in Step 05 Workspace Explorer. */
   description?: string;
-  /** Optional POSIX permissions (e.g. "755"). Overrides ZIP entry mode bits. */
+  /** Optional POSIX permissions (e.g. "755", "600", "400"). Overrides ZIP entry mode bits. */
   unixPermissions?: string;
   /** Whether to create parent directory entry description in workspace tree. */
   directoryDescription?: string;
@@ -77,7 +77,7 @@ export interface CartridgeManifest {
   description: string;
   buildDate?: string;
   defaults: CartridgeDefaults;
-  /** Optional structural defaults/patches merged into definition.yaml before YAML serialization. */
+  /** Optional structural defaults/patches merged into definition.yaml before YAML serialization (supports {{@ ... }} in string values and null to delete keys). */
   definitionOverrides?: Record<string, unknown>;
   /** Optional explicit rules for files/templates. Static files under files/ without rules are included automatically. */
   files?: CartridgeFileRule[];
@@ -85,6 +85,9 @@ export interface CartridgeManifest {
 
 export interface CartridgeBinaryEntry {
   content: string;
+  isBinary?: boolean;
+  binaryBytes?: Uint8Array;
+  binaryBase64?: string;
   unixPermissions?: string;
 }
 

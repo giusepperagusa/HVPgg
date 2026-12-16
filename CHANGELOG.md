@@ -5,6 +5,12 @@ All notable changes to HVPgg Wizard and the HVPgg (Hardware to Value Project "gr
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2026-12-15
+### Added & Enhanced
+- **Recipe Cartridge Contract v2 (`SUPPORTED_CARTRIDGE_CONTRACT_VERSION = 2`)**: Expanded `.zip` cartridge engine to support native binary assets (`.rpm`, `.tgz`, `.tar.gz`, tarballs), exact UNIX POSIX permissions (`755`, `600`, `400`) across packaging and export (`platform: 'UNIX'`), and Step 05 binary preview metadata (`TabExport.tsx`).
+- **Full-Control `definition.yaml` & Dynamic `definitionOverrides`**: Added support for templated `files/definition.yaml` (`mode: "template"`) with client-side `yaml.load()` validation, `{{@ ... }}` evaluation inside `definitionOverrides` string fields, explicit `null` key deletion (e.g., `kubernetes: null`), and `.raw` image detection in `build.sh`.
+- **Expanded Cartridge Authoring Docs (`docs/CARTRIDGE.md`)**: Documented official SUSE Edge / EIB / KIWI NG / NMState upstream guides, optional EIB & KIWI folder trees (`custom/scripts/`, `os-files/`, `certificates/`, `kiwi-config/{config.sh,images.sh,root/}`), `when` gating, and extreme customization tradeoffs/caveats.
+
 ## [1.5.0] - 2026-12-14
 ### Added & Architected
 - **Universal ZIP Recipe Cartridge Architecture**: Decoupled low-level OS, SUSE EIB, Kiwi, NMState, Zypper repository, and `build.sh` implementation details into a universal `.zip` cartridge bundle (`cartridge/` tree packed into `public/cartridge/hvpgg-cartridge.zip` + `version.json`).

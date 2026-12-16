@@ -48,6 +48,57 @@ function walkFilesSorted(baseDir: string, currentDir = baseDir): string[] {
   return results;
 }
 
+const KNOWN_BINARY_EXTENSIONS = [
+  '.rpm',
+  '.tgz',
+  '.tar.gz',
+  '.gz',
+  '.bz2',
+  '.xz',
+  '.zst',
+  '.zip',
+  '.iso',
+  '.raw',
+  '.img',
+  '.qcow2',
+  '.bin',
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.webp',
+  '.wasm',
+  '.der',
+  '.p12',
+  '.pfx',
+];
+
+function isBinaryFile(relPath: string, rawBuf: Buffer): boolean {
+  const lower = relPath.toLowerCase();
+  if (KNOWN_BINARY_EXTENSIONS.some((ext) => lower.endsWith(ext))) {
+    return true;
+  }
+  if (rawBuf.includes(0)) {
+    return true;
+  }
+  try {
+    new TextDecoder('utf-8', { fatal: true }).decode(rawBuf);
+    return false;
+  } catch {
+    return true;
+  }
+}
+
+function detectUnixPermissions(fileMode: number, relPath: string): string | undefined {
+  const mode = fileMode & 0o777;
+  if (relPath.endsWith('.sh') && (mode === 0o644 || mode === 0o664)) {
+    return '755';
+  }
+  if (mode !== 0o644 && mode !== 0o664 && mode !== 0) {
+    return mode.toString(8).padStart(3, '0');
+  }
+  return undefined;
+}
+
 async function main() {
   const manifestPath = path.join(CARTRIDGE_DIR, 'cartridge.yaml');
   if (!fs.existsSync(manifestPath)) {
@@ -83,16 +134,30 @@ async function main() {
   const filesDir = path.join(CARTRIDGE_DIR, 'files');
   for (const relPath of walkFilesSorted(filesDir)) {
     const fullPath = path.join(filesDir, relPath);
-    const content = fs.readFileSync(fullPath, 'utf8');
+    const rawBuf = fs.readFileSync(fullPath);
     const mode = fs.statSync(fullPath).mode;
-    const isExecutable = (mode & 0o111) !== 0 || relPath.endsWith('.sh');
-    const unixPermissions = isExecutable ? '755' : undefined;
+    const unixPermissions = detectUnixPermissions(mode, relPath);
+    const binary = isBinaryFile(relPath, rawBuf);
 
-    filesMap[relPath] = unixPermissions ? { content, unixPermissions } : { content };
-    zip.file(`files/${relPath}`, content, {
-      date: FIXED_ZIP_DATE,
-      unixPermissions,
-    });
+    if (binary) {
+      filesMap[relPath] = {
+        content: '',
+        isBinary: true,
+        binaryBase64: rawBuf.toString('base64'),
+        ...(unixPermissions ? { unixPermissions } : {}),
+      };
+      zip.file(`files/${relPath}`, rawBuf, {
+        date: FIXED_ZIP_DATE,
+        unixPermissions,
+      });
+    } else {
+      const content = rawBuf.toString('utf8');
+      filesMap[relPath] = unixPermissions ? { content, unixPermissions } : { content };
+      zip.file(`files/${relPath}`, content, {
+        date: FIXED_ZIP_DATE,
+        unixPermissions,
+      });
+    }
   }
 
   // 2. Walk cartridge/fragments/
@@ -109,20 +174,36 @@ async function main() {
   const templatesDir = path.join(CARTRIDGE_DIR, 'templates');
   for (const relPath of walkFilesSorted(templatesDir)) {
     const fullPath = path.join(templatesDir, relPath);
-    const content = fs.readFileSync(fullPath, 'utf8');
+    const rawBuf = fs.readFileSync(fullPath);
     const mode = fs.statSync(fullPath).mode;
-    const isExecutable = (mode & 0o111) !== 0;
-    const unixPermissions = isExecutable ? '755' : undefined;
+    const unixPermissions = detectUnixPermissions(mode, relPath);
     const key = `templates/${relPath}`;
-    templatesMap[key] = unixPermissions ? { content, unixPermissions } : { content };
-    zip.file(key, content, {
-      date: FIXED_ZIP_DATE,
-      unixPermissions,
-    });
+    const binary = isBinaryFile(relPath, rawBuf);
+
+    if (binary) {
+      templatesMap[key] = {
+        content: '',
+        isBinary: true,
+        binaryBase64: rawBuf.toString('base64'),
+        ...(unixPermissions ? { unixPermissions } : {}),
+      };
+      zip.file(key, rawBuf, {
+        date: FIXED_ZIP_DATE,
+        unixPermissions,
+      });
+    } else {
+      const content = rawBuf.toString('utf8');
+      templatesMap[key] = unixPermissions ? { content, unixPermissions } : { content };
+      zip.file(key, content, {
+        date: FIXED_ZIP_DATE,
+        unixPermissions,
+      });
+    }
   }
 
   const zipBuffer = await zip.generateAsync({
     type: 'nodebuffer',
+    platform: 'UNIX',
     compression: 'DEFLATE',
     compressionOptions: { level: 9 },
   });

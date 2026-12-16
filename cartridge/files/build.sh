@@ -96,14 +96,14 @@ sudo podman run --privileged --rm \
   build --definition-file definition.yaml
 echo "------------------------------------------------------------------------------"
 
-# Locate Output ISO
-OUTPUT_ISO=$(find . -maxdepth 1 \( -name "edge-image-*.iso" -o -name "suse-edge-*.iso" \) 2>/dev/null | head -n 1)
-if [ -n "$OUTPUT_ISO" ]; then
+# Locate Output Image (.iso or .raw)
+OUTPUT_IMG=$(find . -maxdepth 1 \( -name "edge-image-*.iso" -o -name "suse-edge-*.iso" -o -name "edge-image-*.raw" -o -name "suse-edge-*.raw" \) 2>/dev/null | head -n 1)
+if [ -n "$OUTPUT_IMG" ]; then
   log_sec "=========================================================================="
-  log_sec "BUILD SUCCESSFUL! Appliance ISO generated: $OUTPUT_ISO"
-  log_sec "Size: $(du -h "$OUTPUT_ISO" | awk '{print $1}')"
-  log_sec "SHA-256: $(sha256sum "$OUTPUT_ISO" | awk '{print $1}')"
-  log_sec "You can now burn $OUTPUT_ISO to bootable USB or attach to appliance virtual media."
+  log_sec "BUILD SUCCESSFUL! Appliance image generated: $OUTPUT_IMG"
+  log_sec "Size: $(du -h "$OUTPUT_IMG" | awk '{print $1}')"
+  log_sec "SHA-256: $(sha256sum "$OUTPUT_IMG" | awk '{print $1}')"
+  log_sec "You can now burn $OUTPUT_IMG to bootable media or attach to appliance virtual storage."
   log_sec "=========================================================================="
 else
   log_warn "Build process completed. Check output directory for generated artifacts."

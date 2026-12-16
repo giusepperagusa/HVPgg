@@ -42,11 +42,15 @@ export async function exportWorkspaceZip(config: EIBConfigState): Promise<{ file
   const files = buildWorkspaceTree(config);
 
   for (const item of files) {
-    if (item.type === 'file' && item.content !== undefined) {
+    if (item.type === 'file') {
       const permissions =
         item.unixPermissions || (item.path === 'build.sh' ? '755' : undefined);
       const options = permissions ? { unixPermissions: permissions } : undefined;
-      zip.file(item.path, item.content, options);
+      if (item.isBinary && item.binaryBytes) {
+        zip.file(item.path, item.binaryBytes, options);
+      } else if (item.content !== undefined) {
+        zip.file(item.path, item.content, options);
+      }
     } else if (item.type === 'directory') {
       zip.folder(item.path.replace(/\/$/, ''));
     }
@@ -54,6 +58,7 @@ export async function exportWorkspaceZip(config: EIBConfigState): Promise<{ file
 
   const blob = await zip.generateAsync({
     type: 'blob',
+    platform: 'UNIX',
     compression: 'DEFLATE',
     compressionOptions: { level: 9 },
   });

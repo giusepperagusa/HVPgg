@@ -609,14 +609,44 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose }) => {
           {/* TAB 3: FULL CHANGELOG */}
           {activeTab === 'changelog' && (
             <div className="space-y-6">
-              {/* Release 1.5.0 */}
+              {/* Release 1.6.0 */}
               <div className="p-4 rounded-xl bg-slate-850 border border-emerald-500/50 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-base text-white">v1.5.0</span>
+                    <span className="font-mono font-bold text-base text-white">v1.6.0</span>
                     <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-950 text-emerald-400 border border-emerald-700">
                       Latest Release
                     </span>
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                      Cartridge Contract v2 &amp; Full-Control Recipes
+                    </span>
+                  </div>
+                  <span className="text-xs text-slate-500 font-mono">2026-12-15</span>
+                </div>
+
+                <div className="space-y-2 text-xs">
+                  <h5 className="font-bold text-slate-200 uppercase tracking-wider text-[11px]">
+                    Binary Assets, Granular POSIX Modes &amp; Templated definition.yaml
+                  </h5>
+                  <ul className="list-disc list-inside space-y-1 text-slate-300">
+                    <li>
+                      <strong>Binary &amp; POSIX Permissions (<code className="font-mono text-cyan-300">contractVersion 2</code>):</strong> Preserves binary <code className="font-mono text-cyan-300">.rpm</code>/<code className="font-mono text-cyan-300">.tgz</code> payloads byte-for-byte and exact UNIX ZIP permissions (<code className="font-mono text-cyan-300">755</code>/<code className="font-mono text-cyan-300">600</code>/<code className="font-mono text-cyan-300">400</code>) with safe Step 05 previews.
+                    </li>
+                    <li>
+                      <strong>Full-Control <code className="font-mono text-cyan-300">definition.yaml</code>:</strong> Supports templated <code className="font-mono text-cyan-300">files/definition.yaml.tmpl</code> with YAML validation, <code className="font-mono text-cyan-300">{'{{@ ... }}'}</code> inside <code className="font-mono text-cyan-300">definitionOverrides</code>, <code className="font-mono text-cyan-300">null</code> key deletion, and <code className="font-mono text-cyan-300">.raw</code> image detection in <code className="font-mono text-cyan-300">build.sh</code>.
+                    </li>
+                    <li>
+                      <strong>Upstream SUSE &amp; KIWI Docs:</strong> Updated <code className="font-mono text-cyan-300">docs/CARTRIDGE.md</code> with official EIB, KIWI NG, and NMState links, full folder trees, and customization tradeoffs.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Release 1.5.0 */}
+              <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono font-bold text-base text-white">v1.5.0</span>
                     <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                       Universal Recipe Cartridge Engine
                     </span>
